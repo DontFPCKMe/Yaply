@@ -1,8 +1,8 @@
 # Yaply
 
-Windows x64 第三方云湖客户端，基于云湖牢大版 1.0.93。
+跨平台，跨架构的第三方云湖客户端，原为云湖牢大版 
 
-[下载安装包和主题](https://github.com/DontFPCKMe/Yaply/releases) · [更新记录](https://github.com/DontFPCKMe/Yaply/commits/main/) · [第三方声明](THIRD_PARTY_NOTICES.md)
+[下载安装包](https://github.com/DontFPCKMe/Yaply/releases) · [更新记录](https://github.com/DontFPCKMe/Yaply/commits/main/) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
 ## 功能一览
 
@@ -16,7 +16,7 @@ Windows x64 第三方云湖客户端，基于云湖牢大版 1.0.93。
 | 文件传输 | 分块传输大文件，暂停和恢复传输，查看任务进度，自定义下载目录 |
 | 板块与湖畔 | 浏览板块，撰写文章，搜索湖畔卡片，保存草稿、发布、更新或撤下内容 |
 | 机器人与 AI | 管理机器人，接入自己的 AI 服务，配置人设，按会话授权生成回复草稿或自动回复 |
-| 界面与主题 | 跟随系统切换深浅色，导入 TG 主题，更换背景和字体，用可视化编辑器调整布局和动效 |
+| 界面与主题 | 跟随系统切换深浅色，导入任意主题，更换背景和字体，用可视化编辑器调整布局和动效 |
 | 桌面与通知 | 接收 Windows 通知，隐藏到系统托盘，使用独立聊天窗口和通话浮窗 |
 | 插件与诊断 | 浏览插件市场，管理插件，查看连接状态、事件和运行日志 |
 
