@@ -6,7 +6,7 @@ Yaply 是基于云湖牢大版 1.0.93 维护的第三方云湖桌面客户端，
 
 ## 下载与使用
 
-从 GitHub **Actions → Build Yaply Windows x64** 打开一次成功运行，在 Artifacts 下载压缩包，解压后运行 NSIS 安装程序。构建未配置代码签名，请确认来源。产物保留 14 天，不自动发布到 Releases。
+从 GitHub **Actions → Build Yaply Windows x64** 打开一次成功运行，在 Artifacts 下载压缩包，解压后运行 NSIS 安装程序。构建未配置代码签名，请确认来源。Actions 产物保留 14 天。[Releases](https://github.com/DontFPCKMe/Yaply/releases) 自动提供安装程序、主题及 SHA256SUMS.txt。main 构建发布为预发布版，推送 v 开头的标签发布正式版；PR 不发布。
 
 支持邮箱、手机号和 Token 登录。要启用 TG 外观，在「账号与配置 → UI 设置 → 方案管理」导入 [Yaply 主题](examples/ui-designs/Yaply-TG-1.0.93.yh-ui.json) 并应用。选择「跟随系统」启用自动明暗切换。按 Ctrl+Alt+Shift+R 可停用自定义方案。
 
