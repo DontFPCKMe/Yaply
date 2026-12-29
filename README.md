@@ -1,18 +1,37 @@
 # Yaply
 
-<img src="public/A.svg" width="80" alt="Yaply" />
+Windows x64 第三方云湖客户端，基于云湖牢大版 1.0.93。
 
-Yaply 是基于云湖牢大版 1.0.93 维护的第三方云湖桌面客户端，使用 Vue、TypeScript、Tauri 2 与本地 Node 服务。非云湖或 Telegram 官方产品，当前构建目标为 Windows x64。
+[下载安装包和主题](https://github.com/DontFPCKMe/Yaply/releases) · [更新记录](https://github.com/DontFPCKMe/Yaply/commits/main/) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
-## 下载与使用
+## 功能一览
 
-从 GitHub **Actions → Build Yaply Windows x64** 打开一次成功运行，在 Artifacts 下载压缩包，解压后运行 NSIS 安装程序。构建未配置代码签名，请确认来源。Actions 产物保留 14 天。[Releases](https://github.com/DontFPCKMe/Yaply/releases) 自动提供安装程序、主题及 SHA256SUMS.txt。main 构建发布为预发布版，推送 v 开头的标签发布正式版；PR 不发布。
+| 分类 | 可以做什么 |
+| --- | --- |
+| 账号与安全 | 邮箱、手机号或 Token 登录，注册账号，切换已保存账号，编辑资料，查看在线设备，设置自动锁定 |
+| 聊天与消息 | 私聊、群聊，置顶会话，搜索消息，引用回复，多选转发，查看编辑记录 |
+| 输入与编辑 | 编写和预览 Markdown，使用自动补全、快捷回复和自定义表情包，发送前编辑图片 |
+| 联系人与群组 | 管理通讯录，处理好友申请，创建群聊，管理群成员和群机器人 |
+| 通话与共享 | 语音及视频通话，加入群语音房间，共享屏幕和电脑音频，试录麦克风、预览摄像头 |
+| 文件传输 | 分块传输大文件，暂停和恢复传输，查看任务进度，自定义下载目录 |
+| 板块与湖畔 | 浏览板块，撰写文章，搜索湖畔卡片，保存草稿、发布、更新或撤下内容 |
+| 机器人与 AI | 管理机器人，接入自己的 AI 服务，配置人设，按会话授权生成回复草稿或自动回复 |
+| 界面与主题 | 跟随系统切换深浅色，导入 TG 主题，更换背景和字体，用可视化编辑器调整布局和动效 |
+| 桌面与通知 | 接收 Windows 通知，隐藏到系统托盘，使用独立聊天窗口和通话浮窗 |
+| 插件与诊断 | 浏览插件市场，管理插件，查看连接状态、事件和运行日志 |
 
-支持邮箱、手机号和 Token 登录。要启用 TG 外观，在「账号与配置 → UI 设置 → 方案管理」导入 [Yaply 主题](examples/ui-designs/Yaply-TG-1.0.93.yh-ui.json) 并应用。选择「跟随系统」启用自动明暗切换。按 Ctrl+Alt+Shift+R 可停用自定义方案。
+## 使用提示
 
-关闭到托盘时服务仍在运行。要释放首选端口 8902，请选择托盘菜单「退出」。运行端口测试前也需退出客户端。
+- **安装**：在 Releases 下载 `Yaply-Windows-x64-Setup.exe`。安装程序未签名，可用同一版本的 `SHA256SUMS.txt` 校验文件。
+- **主题**：在「账号与配置 → UI 设置 → 方案管理」导入[配套 JSON](examples/ui-designs/Yaply-TG-1.0.93.yh-ui.json)。按 `Ctrl+Alt+Shift+R` 停用自定义方案。
+- **退出**：隐藏到托盘后仍会接收消息。选择托盘菜单「退出」才会停止本地服务、释放端口 8902 并停止用户 Bot。
 
-## 本地构建
+## 开发
+
+[维护指南](AGENTS.md) · [用户 Bot](docs/userbot.md) · [界面接口](docs/Tide-UI.md) · [插件开发](docs/plugin-development.md) · [数据存储](docs/data-storage.md)
+
+<details>
+<summary>从源码构建 Windows 安装包</summary>
 
 在项目根目录使用 Node 24。先检查并构建前端和本地服务：
 
@@ -36,8 +55,4 @@ npx tauri build --target x86_64-pc-windows-msvc --bundles nsis
 
 安装包目录：`src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/`。内置 Node 版本由 `scripts/windows-runtime.json` 锁定，独立于构建环境。
 
-## 开发资料
-
-[维护指南](AGENTS.md) · [界面目标表](docs/Tide-UI.md) · [插件](docs/plugin-development.md) · [数据存储](docs/data-storage.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
-
-历史文档中的旧名称仅供追溯。分发前请核对上游许可与第三方依赖声明。
+</details>
