@@ -1,0 +1,168 @@
+import assert from 'node:assert/strict'
+import { createServer } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import { readFile } from 'node:fs/promises'
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
+const server = await createServer({root:process.env.UI_SYSTEM_ROOT || process.cwd(),configFile:false,plugins:[vue()],server:{host:'127.0.0.1',port:0},logLevel:'error'})
+await server.listen()
+const browser = await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']})
+const page = await browser.newPage({viewport:{width:1328,height:812}})
+const errors=[]
+page.on('pageerror',e=>{errors.push(e.message);console.log(e.message)})
+page.setDefaultTimeout(25000)
+const pack = JSON.parse(await readFile(process.env.YH_TEST_THEME || process.argv[2],'utf8'))
+const gotoChat = () => page.evaluate(()=>window.__qa.ctx.console.goto('/'))
+const openChat = () => page.evaluate(()=>window.__qa.ctx.chat.open(window.__qa.ctx.chat.state.conversations.find(c=>c.id==='normal')))
+const button = name => page.getByRole('button',{name,exact:true})
+const style = (sel,key) => page.locator(sel).first().evaluate((el,k)=>getComputedStyle(el)[k],key)
+const settings = async()=>{await button('账号与配置').click(); await button('UI 设置').click()}
+const upload = async p=>page.locator('.yh-ui-file input').setInputFiles({name:'sample.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(p))})
+const input = page.getByLabel('聊天消息',{exact:true})
+async function shot(name) {
+ if (process.env.UI_SHOTS) await page.screenshot({path:process.env.UI_SHOTS+'/'+name+'.png'})
+}
+try {
+ await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/scripts/ui-fixture/index.html?ui-system',{waitUntil:'domcontentloaded',timeout:45000})
+ await page.waitForFunction(()=>window.__qa?.ctx.uiSystem?.state.loaded)
+ await openChat()
+ await input.fill('未发送的草稿')
+ await settings()
+ const override=structuredClone(pack)
+ override.design.tracks.outgoing.duration=287
+ override.design.tracks.menuIcon.duration=256
+ await upload(override)
+ await page.getByRole('status').filter({hasText:'全界面设计包已应用'}).waitFor()
+ await gotoChat()
+ await page.evaluate(()=>window.__qa.ctx.ui.setTheme('light'))
+ await button('打开导航').waitFor()
+ await page.waitForTimeout(340)
+ assert.equal(await page.locator('[data-mid=reply] .bubble .inside-time').count(),1)
+ await page.evaluate(()=>{
+   const original=Element.prototype.animate
+   window.animRows=[]
+   Element.prototype.animate=function(...args){
+     if(this.matches('.history-row')) {window.animRows.push(this.dataset.historyId);window.lastTiming=args[1].duration}
+     return original.apply(this,args)
+   }
+ })
+ await page.evaluate(()=>window.__qa.ctx.chat.state.messages.push({id:'self',ts:Date.now(),sender:'自己',right:true,chatType:2,type:1,content:{text:'稍后再聊'}}))
+ await page.locator('[data-mid=self] .bubble').waitFor()
+ assert.equal(await style('[data-mid=self] .bubble','backgroundColor'),'rgb(239, 253, 222)')
+ assert.ok((await page.locator('[data-mid=self] .bubble').boundingBox()).width > 75)
+ const avatar = await page.locator('[data-mid=reply] .av').boundingBox()
+ const bubble = await page.locator('[data-mid=reply] .bubble').first().boundingBox()
+ assert.ok(Math.abs(avatar.y + avatar.height/2 - bubble.y - bubble.height/2) < 1)
+ assert.deepEqual(await page.evaluate(()=>window.animRows),['self'])
+ assert.equal(await page.evaluate(()=>window.lastTiming),287)
+ assert.match(await style('.menu-lines','transitionDuration'),/0.256s/)
+ assert.equal(await style('.yh-screen','animationName'),'yh-track-screen')
+ await page.evaluate(()=>window.__qa.ctx.chat.state.messages.unshift({id:'older',ts:1,sender:'历史',chatType:2,type:1,content:{text:'历史'}}))
+ await page.locator('[data-mid=older]').waitFor()
+ assert.deepEqual(await page.evaluate(()=>window.animRows),['self'])
+ await page.evaluate(()=>window.__qa.ctx.chat.state.messages.shift())
+ await shot('day')
+ await page.evaluate(()=>{
+   const canvas=document.createElement('canvas')
+   canvas.width=1080; canvas.height=2340
+   const src=canvas.toDataURL()
+   const rows=window.__qa.ctx.chat.state.messages
+   for(const [id,kind,w,h] of [['portrait','img',1080,2340],['movie','video',1080,1920],['wide','video',1920,1080]]){
+     rows.push({id,ts:Date.now(),sender:'测试',right:id==='wide',chatType:2,type:kind==='img'?2:10,content:{},elements:[{type:kind,attrs:{src,poster:src,width:w,height:h}}]})
+   }
+ })
+ await page.waitForTimeout(400)
+ for(const [id,ratio] of [['portrait',1080/2340],['movie',9/16],['wide',16/9]]){
+   const bubble=page.locator('[data-mid='+id+'] .bubble')
+   const media=bubble.locator('img.media,.chat-video')
+   const rect=await media.boundingBox(), frame=await bubble.boundingBox()
+   assert.ok(Math.abs(frame.width-rect.width-10)<2 && Math.abs(rect.width/rect.height-ratio)<.02,JSON.stringify({id,rect,frame}))
+ }
+ await page.evaluate(()=>window.__qa.ctx.chat.state.messages.splice(-3))
+
+ assert.equal(await input.inputValue(),'未发送的草稿')
+ assert.equal(await style('.rail','visibility'),'hidden')
+ assert.equal(await style('.conversation-item.active','backgroundColor'),'rgb(68, 147, 218)')
+ assert.equal(await style('.message-viewport','animationName'),'yh-control-part-chatViewport')
+ assert.equal(await page.locator('.send-row path').getAttribute('d'),pack.design.icons.send)
+ await page.evaluate(()=>{
+   window.__qa.ctx.group.setDockTab = value => {window.__qa.lastTab=value}
+   document.addEventListener('pointerdown',()=>{window.__qa.wave = !!document.querySelector('.yh-touch-wave')},true)
+ })
+ await button('搜索聊天记录').click()
+ assert.equal(await page.evaluate(()=>window.__qa.lastTab),'search')
+ assert.equal(await page.evaluate(()=>window.__qa.wave),true)
+ await page.locator('.chat-header .head-main').click()
+ assert.equal(await page.evaluate(()=>window.__qa.lastTab),'info')
+ await page.locator('[data-mid=reply] .message-text').dblclick()
+ await button('取消引用').waitFor()
+ assert.equal(await page.evaluate(()=>window.__qa.ctx.chat.state.reply.id),'reply')
+ await button('取消引用').click()
+ await button('输入工具').click()
+ await button('更多输入功能').click()
+ await page.locator('.composer-more-menu').waitFor()
+ await shot('tools')
+ await page.locator('.chat-header').click({position:{x:3,y:3}})
+ await page.keyboard.press('Control+k')
+ assert.equal(await page.evaluate(()=>document.activeElement.dataset.uiId),'conversation-search-input')
+ await page.waitForTimeout(245)
+ assert.notEqual(await style('.menu-lines','transform'),'none')
+ await button("退出搜索").click()
+ assert.equal(await page.locator(".sidebar .search input").inputValue(),"")
+ await button('创建群聊 / 添加联系人').click()
+ await page.locator('.plus-menu').waitFor()
+ await page.locator('.chat-header').click({position:{x:4,y:2}})
+ await button('打开导航').click()
+ await page.waitForTimeout(260)
+ await shot('drawer')
+ await button('账号与配置').waitFor()
+ await page.locator('.nav-shade').click()
+ await page.evaluate(()=>window.__qa.ctx.ui.setTheme('dark'))
+ await page.waitForTimeout(350)
+ await shot('night')
+ assert.equal(await style('.sidebar','backgroundColor'),'rgb(23, 33, 43)')
+ await page.emulateMedia({reducedMotion:'reduce'})
+ assert.equal(await style('.message-viewport','animationName'),'yh-design-fade')
+ await page.setViewportSize({width:420,height:720})
+ await input.fill('窄屏草稿')
+ const box=await input.boundingBox()
+ assert.ok(box.x>=0 && box.width>180 && box.x+box.width<420)
+ await shot('narrow')
+ await page.getByTitle('会话列表',{exact:true}).click()
+ assert.equal(await page.evaluate(()=>window.__qa.wave),false)
+ await button('打开导航').click()
+ await settings()
+ await page.setViewportSize({width:1328,height:812})
+ await page.locator(".desktop-bar .sidebar-menu").waitFor()
+ assert.equal(await style(".rail","visibility"),"hidden")
+ await button('常规').click()
+ const toggle = '[data-setting-id=resource-mode] input'
+ await page.locator(toggle).waitFor()
+ assert.equal(await style(toggle,'appearance'),'none')
+ const width=(await page.locator('.settings-content .k-card').first().boundingBox()).width
+ assert.ok(width>680 && width<=750)
+ await shot('settings')
+ await button('打开导航').click()
+ await page.locator('.nav-shade').click()
+ await button('UI 设置').click()
+ await upload({...pack,design:{...pack.design,interactions:{messageDoubleClick:'send'}}})
+ await page.getByRole('status').filter({hasText:'导入失败'}).waitFor()
+ assert.equal(await page.evaluate(()=>window.__qa.ctx.uiSystem.interactions.value.messageDoubleClick),'reply')
+ await page.reload()
+ await page.waitForFunction(()=>window.__qa?.ctx.uiSystem?.state.loaded)
+ await openChat()
+ await button('打开导航').waitFor()
+ await page.evaluate(()=>{const r=window.__qa.ctx.uiSystem;r.commit(s=>{s.design.interactions.messageDoubleClick='select'})})
+ await page.locator('[data-mid=reply] .message-text').dblclick()
+ await page.locator('[data-mid=reply].picked').waitFor()
+ await page.evaluate(()=>{window.__qa.ctx.chat.clearSelection(); const r=window.__qa.ctx.uiSystem;r.removePackage('external.bluebay')})
+ assert.equal(await page.locator('.inline-composer,.nav-drawer').count(),0)
+ assert.equal(await page.evaluate(()=>document.querySelector('style[data-yh-ui=runtime]').textContent.includes('yh-track-')),false)
+ assert.equal(await page.evaluate(()=>window.__qa.ctx.uiSystem.design.value),undefined)
+ assert.notEqual(await page.locator('.send-row path').getAttribute('d'),pack.design.icons.send)
+ assert.deepEqual(errors,[])
+ console.log('PASS: separate design, draft, navigation, icons, quick reply, shortcuts, tools, palette, motion, narrow mode, invalid package rollback, persistence and removal')
+} catch(e) {
+ await shot('error')
+ console.log(await page.locator('.yh-ui-status').allTextContents())
+ throw e
+} finally { await browser.close(); await server.close() }

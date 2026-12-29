@@ -1,0 +1,18 @@
+{
+  "format":"yh-ui-component","version":1,"id":"community.reading","name":"社区 · 紧凑阅读","permissions":[],
+  "design":{
+    "name":"社区 · 紧凑阅读","layouts":[],
+    "motion":{"enabled":true,"duration":180,"easing":"ease-out","enter":"fade","hover":true,"press":true},
+    "surfaces":{
+      "CommunityPage":{"--yh-tab-ms":"180ms","--yh-community-ease":"cubic-bezier(.2,.75,.25,1)"},
+      "CommunityMotion":{"--yh-open-ms":"200ms","--yh-return-ms":"180ms","--yh-focus-ms":"240"},
+      "CommunityColumns":{"--yh-board-width":"300px","--yh-three-min":"1180"},
+      "BoardList":{"--yh-board-row":"64px"},"BoardListItem":{"padding":"0 8px"},
+      "BoardHeader":{"gap":"12px"},"ArticleList":{"padding":"0 20px"},
+      "ArticleListItem":{"gap":"4px"},"ArticleReader":{"--yh-article-width":"780px"},
+      "ArticleMarkdown":{"font-size":"16px","line-height":"1.75"},
+      "CommentList":{"font-size":"15px"},"CommentComposer":{"gap":"8px"},
+      "CommunityDialog":{"border-radius":"14px"}
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Yaply桌面端默认权限",
+  "windows": [
+    "main"
+  ],
+  "remote": {
+    "urls": [
+      "http://127.0.0.1:*/*"
+    ]
+  },
+  "permissions": [
+    "core:default",
+    "core:window:default",
+    "core:webview:default",
+    "allow-restart-sidecar",
+    "allow-tray-preferences",
+    "allow-close-call-float",
+    "allow-pick-ui-file",
+    "allow-open-external-url",
+    "allow-reset-media-permission",
+    "allow-list-call-tts-voices",
+    "allow-synthesize-call-tts",
+    "allow-native-notifications-supported",
+    "allow-show-message-notification",
+    "allow-dismiss-message-notification",
+    "allow-clear-message-notifications",
+    "allow-secure-read",
+    "allow-secure-write",
+    "allow-secure-delete",
+    "allow-ai-bridge-token",
+    "allow-open-ai-panel",
+    "allow-close-ai-panel",
+    "allow-set-privacy",
+    "allow-desktop-security",
+    "allow-open-community-editor",
+    "allow-close-community-editor",
+    "allow-open-chat-window",
+    "allow-close-chat-windows",
+    "allow-transfer-session-proof"
+  ]
+}

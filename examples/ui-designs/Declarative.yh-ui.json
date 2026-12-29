@@ -1,0 +1,211 @@
+{
+  "format": "yh-ui-component",
+  "version": 1,
+  "id": "example.declarative",
+  "name": "自适应消息与输入区",
+  "permissions": [
+    "message.reply",
+    "message.select"
+  ],
+  "groupInterval": 90000,
+  "tokens": {
+    "radius": "17px"
+  },
+  "states": {
+    "wide": false
+  },
+  "dynamicColors": {
+    "accent": {
+      "source": "sender",
+      "seed": "#296f8a",
+      "samples": 16,
+      "oled": true
+    }
+  },
+  "conditions": {
+    "mine": [
+      "get",
+      "message.isSelf"
+    ]
+  },
+  "bindings": {
+    "fill": [
+      "if",
+      [
+        "get",
+        "condition.mine"
+      ],
+      [
+        "get",
+        "color.accent.primary"
+      ],
+      [
+        "get",
+        "color.accent.surfaceVariant"
+      ]
+    ]
+  },
+  "components": {
+    "bubble": {
+      "style": {
+        "background": [
+          "get",
+          "binding.fill"
+        ],
+        "color": [
+          "contrast",
+          [
+            "get",
+            "binding.fill"
+          ]
+        ],
+        "borderRadius": [
+          "get",
+          "token.radius"
+        ],
+        "borderTopLeftRadius": [
+          "if",
+          [
+            "get",
+            "message.samePrevious"
+          ],
+          "4px",
+          "17px"
+        ],
+        "padding": "9px 14px",
+        "transition": "background-color .2s, border-radius .2s"
+      }
+    },
+    "avatar": {
+      "visible": [
+        "not",
+        [
+          "or",
+          [
+            "get",
+            "message.isMiddle"
+          ],
+          [
+            "get",
+            "message.isLast"
+          ]
+        ]
+      ]
+    },
+    "composer-text": {
+      "placeholder": [
+        "if",
+        [
+          "get",
+          "composer.hasAttachments"
+        ],
+        "添加说明…",
+        "写消息…"
+      ]
+    },
+    "composer": {
+      "style": {
+        "padding": [
+          "if",
+          [
+            "get",
+            "state.wide"
+          ],
+          "22px",
+          "10px"
+        ],
+        "transition": "padding .2s"
+      }
+    }
+  },
+  "responsive": {
+    "compact": {
+      "maxWidth": 760,
+      "components": {
+        "bubble": {
+          "style": {
+            "borderRadius": "11px",
+            "padding": "6px 9px"
+          }
+        }
+      }
+    }
+  },
+  "gestures": {
+    "quote": {
+      "event": "swipe",
+      "target": "message",
+      "direction": "right",
+      "distance": 70,
+      "action": "reply"
+    },
+    "multi": {
+      "event": "longpress",
+      "target": "message",
+      "duration": 460,
+      "action": "select"
+    },
+    "toggle": {
+      "event": "dblclick",
+      "target": "chat-header",
+      "action": "toggle"
+    }
+  },
+  "actions": {
+    "reply": [
+      {
+        "do": "message.reply"
+      }
+    ],
+    "select": [
+      {
+        "do": "message.select"
+      }
+    ],
+    "toggle": [
+      {
+        "do": "state.toggle",
+        "key": "wide"
+      }
+    ]
+  },
+  "physics": {
+    "soft": {
+      "type": "spring",
+      "stiffness": 230,
+      "dampingRatio": 0.81
+    }
+  },
+  "animations": {
+    "appear": {
+      "extends": "soft",
+      "frames": [
+        {
+          "opacity": 0,
+          "transform": "translateY(16px)"
+        },
+        {
+          "opacity": 1,
+          "transform": "translateY(0px)"
+        }
+      ]
+    },
+    "send": {
+      "type": "shared",
+      "from": "composer",
+      "duration": 270
+    }
+  },
+  "transitions": {
+    "incoming": {
+      "target": "message",
+      "event": "message.received",
+      "animation": "appear"
+    },
+    "outgoing": {
+      "target": "message",
+      "event": "message.sent",
+      "animation": "send"
+    }
+  }
+}

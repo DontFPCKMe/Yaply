@@ -1,0 +1,32 @@
+# 云湖第三方客户端配置
+app:
+  title: Yaply
+  theme: auto
+  pollMs: 4000
+plugins:
+  config: {}
+  theme:
+    preset: kobe
+    accent: ''
+    wallpaper: ''
+    radius: 10
+    blur: 0
+  message-actions: {}
+  logger: {}
+  ui: {}
+  console: {}
+  api: {}
+  auth: {}
+  adapter: {}
+  chat:
+    pollMs: 4000
+  ws:
+    heartbeat: 25000
+  quickreply:
+    enabled: false
+    items:
+      - 收到 ✅
+      - 稍等一下
+      - 好的
+
+  transfers: {}

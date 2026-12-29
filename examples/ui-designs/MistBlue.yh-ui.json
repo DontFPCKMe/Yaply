@@ -1,0 +1,130 @@
+{
+  "format": "yh-ui-component",
+  "version": 1,
+  "id": "mist.blue",
+  "name": "雾蓝",
+  "permissions": [],
+  "design": {
+    "name": "雾蓝",
+    "layouts": [],
+    "motion": {
+      "enabled": true,
+      "duration": 160,
+      "easing": "ease-out",
+      "enter": "fade",
+      "hover": true,
+      "press": true
+    },
+    "palette": {
+      "bg": "#eff5fb",
+      "rail": "#213953",
+      "card": "#ffffff",
+      "card2": "#e6eef7",
+      "line": "#cddceb",
+      "fg": "#172e47",
+      "fg2": "#485f76",
+      "acc": "#155fa8",
+      "acc-soft": "#d8eaff",
+      "on-acc": "#ffffff",
+      "link": "#125897"
+    },
+    "darkPalette": {
+      "bg": "#101923",
+      "rail": "#122234",
+      "card": "#19293b",
+      "card2": "#22364a",
+      "line": "#354e67",
+      "fg": "#e5f0ff",
+      "fg2": "#adc3db",
+      "acc": "#90c6ff",
+      "acc-soft": "#244466",
+      "on-acc": "#102237",
+      "link": "#a5d2ff"
+    },
+    "surfaces": {
+      "incomingBubbles": {
+        "background": "var(--card)",
+        "color": "var(--fg)",
+        "border-radius": "14px"
+      },
+      "outgoingBubbles": {
+        "background": "var(--acc-soft)",
+        "color": "var(--fg)",
+        "border-radius": "14px"
+      },
+      "composerFrame": {
+        "background": "var(--card2)",
+        "color": "var(--fg)",
+        "border-radius": "14px"
+      },
+      "menus": {
+        "background": "var(--card)",
+        "color": "var(--fg)",
+        "border-radius": "14px"
+      },
+      "posts": {
+        "background": "var(--card)",
+        "color": "var(--fg)",
+        "border-radius": "14px"
+      },
+      "settingsCards": {
+        "background": "var(--card)",
+        "color": "var(--fg)",
+        "border-radius": "14px"
+      },
+      "profileWindow": {
+        "background": "var(--card)",
+        "color": "var(--fg)",
+        "border-radius": "14px"
+      }
+    },
+    "states": {
+      "conversations": {
+        "hover": {
+          "background": "var(--card2)"
+        },
+        "selected": {
+          "background": "var(--acc-soft)"
+        }
+      }
+    },
+    "parts": [
+      {
+        "target": "fields",
+        "state": "focusVisible",
+        "style": {
+          "outline": "2px solid var(--acc)"
+        }
+      },
+      {
+        "target": "profileWindow",
+        "maxWidth": 710,
+        "style": {
+          "border-radius": "0"
+        }
+      }
+    ],
+    "surfaceMotion": {
+      "buttons": {
+        "hover": {
+          "effect": "lift",
+          "duration": 130,
+          "delay": 0,
+          "easing": "ease-out",
+          "amount": 1
+        },
+        "press": {
+          "effect": "scale",
+          "duration": 90,
+          "delay": 0,
+          "easing": "ease-out",
+          "amount": 3
+        }
+      }
+    },
+    "interactions": {
+      "messageDoubleClick": "reply",
+      "searchShortcut": "ctrl+k"
+    }
+  }
+}

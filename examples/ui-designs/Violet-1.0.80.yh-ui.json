@@ -1,0 +1,1944 @@
+{
+  "format": "yh-ui-component",
+  "version": 1,
+  "id": "external.murexide.violet",
+  "name": "紫罗兰 · 1.0.80",
+  "description": "布局、连续消息与手势一体化示例",
+  "entry": "index.html",
+  "permissions": [
+    "message.reply",
+    "message.select",
+    "conversation.openMenu"
+  ],
+  "properties": {},
+  "files": {
+    "index.html": "<!doctype html><meta charset=\"utf-8\"><style>body{font:15px system-ui;background:#fdf7ff;color:#231b32;padding:16px}p{padding:12px;background:#e8deff;border-radius:18px 18px 0 18px}</style><h3>Murexide · 紫罗兰</h3><p>在 UI 设置中导入此设计包即可启用。</p>"
+  },
+  "design": {
+    "name": "Murexide · 紫罗兰 1.0.79",
+    "palette": {
+      "bg": "#fdf7ff",
+      "card": "#f7f2fa",
+      "rail": "#f2ecf4",
+      "card2": "#ece6ee",
+      "fg": "#1c1b20",
+      "fg2": "#48454e",
+      "line": "#e6e1e9",
+      "line2": "#cac4cf",
+      "acc": "#63568f",
+      "acc2": "#615b71",
+      "on-acc": "#ffffff",
+      "acc-soft": "#e8deff",
+      "link": "#63568f",
+      "bubble": "#f2ecf4",
+      "err": "#ba1a1a"
+    },
+    "darkPalette": {
+      "bg": "#141318",
+      "card": "#1c1b20",
+      "rail": "#201f24",
+      "card2": "#2b292f",
+      "fg": "#e6e1e9",
+      "fg2": "#cac4cf",
+      "line": "#36343a",
+      "line2": "#48454e",
+      "acc": "#cdbdff",
+      "acc2": "#cbc3dc",
+      "on-acc": "#34275e",
+      "acc-soft": "#4b3e76",
+      "link": "#cdbdff",
+      "bubble": "#201f24",
+      "err": "#ffb4ab"
+    },
+    "surfaces": {
+      "workspace": {
+        "background": "var(--bg)",
+        "color": "var(--fg)",
+        "font-family": "Roboto, \"Segoe UI Variable\", \"Microsoft YaHei UI\", sans-serif",
+        "accent-color": "var(--acc)"
+      },
+      "buttons": {
+        "border-radius": "20px"
+      },
+      "fields": {
+        "background": "var(--card2)",
+        "color": "var(--fg)",
+        "border-radius": "14px",
+        "border-color": "transparent"
+      },
+      "settingsFields": {
+        "background": "var(--card2)",
+        "color": "var(--fg)",
+        "border-radius": "14px",
+        "border-color": "transparent"
+      },
+      "navigation": {
+        "background": "var(--rail)",
+        "color": "var(--fg)",
+        "gap": "8px",
+        "border-right": "none",
+        "padding": "14px 0"
+      },
+      "navigationAvatar": {
+        "width": "40px",
+        "height": "40px",
+        "flex": "0 0 40px",
+        "object-fit": "cover",
+        "border-radius": "99px"
+      },
+      "accountAvatar": {
+        "width": "40px",
+        "height": "40px",
+        "flex": "0 0 40px",
+        "object-fit": "cover",
+        "border-radius": "99px"
+      },
+      "navigationItems": {
+        "border-radius": "99px",
+        "width": "min(56px,90%)",
+        "height": "36px",
+        "padding": "0",
+        "color": "var(--fg2)",
+        "transition": "background-color 200ms cubic-bezier(0.4,0,0.2,1),border-radius 200ms cubic-bezier(0.4,0,0.2,1),color 200ms cubic-bezier(0.4,0,0.2,1),box-shadow 200ms cubic-bezier(0.4,0,0.2,1)"
+      },
+      "navigationIcons": {
+        "width": "24px",
+        "height": "24px"
+      },
+      "navigationBadges": {
+        "background": "#b3261e",
+        "color": "#ffffff",
+        "border-radius": "99px"
+      },
+      "sidebar": {
+        "background": "var(--bg)",
+        "color": "var(--fg)",
+        "border": "none",
+        "box-shadow": "none"
+      },
+      "chatHeader": {
+        "background": "var(--bg)",
+        "color": "var(--fg)",
+        "border": "none",
+        "box-shadow": "none",
+        "min-height": "64px",
+        "padding": "8px 16px"
+      },
+      "accountStrip": {
+        "background": "var(--bg)",
+        "color": "var(--fg)",
+        "border": "none",
+        "box-shadow": "none",
+        "padding": "12px 16px",
+        "gap": "12px"
+      },
+      "pageHeaders": {
+        "background": "var(--bg)",
+        "color": "var(--fg)",
+        "border": "none",
+        "box-shadow": "none"
+      },
+      "accountName": {
+        "font-size": "18px",
+        "font-weight": "500",
+        "color": "var(--fg)"
+      },
+      "chatTitle": {
+        "font-size": "18px",
+        "font-weight": "500",
+        "color": "var(--fg)"
+      },
+      "accountInfo": {
+        "font-size": "14px",
+        "font-weight": "400",
+        "color": "var(--fg2)"
+      },
+      "chatSubtitle": {
+        "font-size": "14px",
+        "font-weight": "400",
+        "color": "var(--fg2)"
+      },
+      "conversationPreviews": {
+        "font-size": "14px",
+        "font-weight": "400",
+        "color": "var(--fg2)"
+      },
+      "addContact": {
+        "background": "var(--acc-soft)",
+        "color": "var(--fg)",
+        "border-radius": "16px",
+        "width": "42px",
+        "height": "42px"
+      },
+      "searchArea": {
+        "padding": "4px 12px 10px"
+      },
+      "searchInput": {
+        "border-radius": "99px",
+        "background": "var(--card2)",
+        "color": "var(--fg)",
+        "border": "none",
+        "height": "48px",
+        "font-size": "15px",
+        "padding-left": "18px",
+        "transition": "background-color 200ms cubic-bezier(0.4,0,0.2,1),border-radius 200ms cubic-bezier(0.4,0,0.2,1),color 200ms cubic-bezier(0.4,0,0.2,1),box-shadow 200ms cubic-bezier(0.4,0,0.2,1)"
+      },
+      "contactSearch": {
+        "border-radius": "99px",
+        "background": "var(--card2)",
+        "color": "var(--fg)",
+        "border": "none",
+        "height": "48px",
+        "font-size": "15px",
+        "padding-left": "18px",
+        "transition": "background-color 200ms cubic-bezier(0.4,0,0.2,1),border-radius 200ms cubic-bezier(0.4,0,0.2,1),color 200ms cubic-bezier(0.4,0,0.2,1),box-shadow 200ms cubic-bezier(0.4,0,0.2,1)"
+      },
+      "settingsSearch": {
+        "border-radius": "99px",
+        "background": "var(--card2)",
+        "color": "var(--fg)",
+        "border": "none",
+        "height": "48px",
+        "font-size": "15px",
+        "padding-left": "18px",
+        "transition": "background-color 200ms cubic-bezier(0.4,0,0.2,1),border-radius 200ms cubic-bezier(0.4,0,0.2,1),color 200ms cubic-bezier(0.4,0,0.2,1),box-shadow 200ms cubic-bezier(0.4,0,0.2,1)"
+      },
+      "conversationList": {
+        "padding": "0 8px 16px",
+        "scrollbar-width": "thin"
+      },
+      "conversations": {
+        "padding": "10px 12px",
+        "gap": "16px",
+        "border-radius": "16px",
+        "transition": "background-color 200ms cubic-bezier(0.4,0,0.2,1),border-radius 200ms cubic-bezier(0.4,0,0.2,1),color 200ms cubic-bezier(0.4,0,0.2,1),box-shadow 200ms cubic-bezier(0.4,0,0.2,1)"
+      },
+      "conversationAvatars": {
+        "width": "52px",
+        "height": "52px",
+        "flex": "0 0 52px",
+        "object-fit": "cover",
+        "border-radius": "99px"
+      },
+      "conversationNames": {
+        "font-size": "16px",
+        "font-weight": "500",
+        "color": "var(--fg)"
+      },
+      "conversationTimes": {
+        "font-size": "12px",
+        "font-weight": "400",
+        "color": "var(--fg2)",
+        "font-variant-numeric": "tabular-nums"
+      },
+      "messageTimes": {
+        "font-size": "12px",
+        "font-weight": "400",
+        "color": "var(--fg2)",
+        "font-variant-numeric": "tabular-nums"
+      },
+      "conversationBadges": {
+        "background": "var(--acc)",
+        "color": "var(--on-acc)",
+        "border-radius": "99px",
+        "box-shadow": "none"
+      },
+      "selectedBadges": {
+        "background": "var(--acc)",
+        "color": "var(--on-acc)",
+        "border-radius": "99px",
+        "box-shadow": "none"
+      },
+      "settingsPrimary": {
+        "background": "var(--acc)",
+        "color": "var(--on-acc)",
+        "border-radius": "99px",
+        "box-shadow": "none"
+      },
+      "mutedBadges": {
+        "background": "var(--line)",
+        "color": "var(--fg2)"
+      },
+      "selectedConversations": {
+        "background": "var(--acc-soft)",
+        "color": "var(--fg)"
+      },
+      "selectedConversationText": {
+        "color": "var(--fg)"
+      },
+      "conversationGroups": {
+        "font-size": "14px",
+        "font-weight": "600",
+        "color": "var(--acc)",
+        "border-radius": "14px"
+      },
+      "settingsGroup": {
+        "font-size": "14px",
+        "font-weight": "600",
+        "color": "var(--acc)",
+        "border-radius": "14px"
+      },
+      "cardHeaders": {
+        "font-size": "14px",
+        "font-weight": "600",
+        "color": "var(--acc)",
+        "border-radius": "14px"
+      },
+      "headerActions": {
+        "border-radius": "99px",
+        "width": "36px",
+        "height": "36px",
+        "padding": "0",
+        "color": "var(--fg2)"
+      },
+      "composerButtons": {
+        "border-radius": "99px",
+        "width": "36px",
+        "height": "36px",
+        "padding": "0",
+        "color": "var(--fg2)"
+      },
+      "chatViewport": {
+        "background": "var(--bg)",
+        "color": "var(--fg)"
+      },
+      "emptyChat": {
+        "background": "var(--bg)",
+        "color": "var(--fg)"
+      },
+      "messageList": {
+        "background": "var(--bg)",
+        "color": "var(--fg)",
+        "gap": "4px",
+        "padding": "12px 8px",
+        "scrollbar-width": "thin"
+      },
+      "settingsBody": {
+        "background": "var(--bg)",
+        "color": "var(--fg)"
+      },
+      "pageBodies": {
+        "background": "var(--bg)",
+        "color": "var(--fg)"
+      },
+      "messageRows": {
+        "align-items": "flex-end",
+        "gap": "8px",
+        "max-width": "min(82%,720px)"
+      },
+      "messageAvatars": {
+        "width": "36px",
+        "height": "36px",
+        "flex": "0 0 36px",
+        "object-fit": "cover",
+        "border-radius": "99px"
+      },
+      "outgoingAvatars": {
+        "width": "36px",
+        "height": "36px",
+        "flex": "0 0 36px",
+        "object-fit": "cover",
+        "border-radius": "99px"
+      },
+      "senderNames": {
+        "font-size": "12px",
+        "font-weight": "600",
+        "color": "var(--acc)"
+      },
+      "messageBubbles": {
+        "border": "none",
+        "box-shadow": "none",
+        "font-size": "15px",
+        "font-weight": "400",
+        "color": "var(--fg)",
+        "line-height": "1.5",
+        "padding": "8px",
+        "border-radius": "18px",
+        "transition": "background-color 200ms cubic-bezier(0.4,0,0.2,1),border-radius 200ms cubic-bezier(0.4,0,0.2,1),color 200ms cubic-bezier(0.4,0,0.2,1),box-shadow 200ms cubic-bezier(0.4,0,0.2,1)"
+      },
+      "incomingBubbles": {
+        "border-radius": "18px 18px 18px 0",
+        "background": "color-mix(in srgb,var(--acc) 10%,var(--bg) 80%)"
+      },
+      "outgoingBubbles": {
+        "border-radius": "18px 18px 0 18px",
+        "background": "color-mix(in srgb,var(--acc-soft) 90%,transparent)"
+      },
+      "pickedMessages": {
+        "background": "color-mix(in srgb,var(--acc) 30%,var(--bg))",
+        "border-radius": "12px"
+      },
+      "quotes": {
+        "background": "color-mix(in srgb,var(--acc) 9%,transparent)",
+        "border-left": "3px solid var(--acc)",
+        "border-radius": "10px",
+        "padding": "6px 10px"
+      },
+      "replyBar": {
+        "background": "color-mix(in srgb,var(--acc) 9%,transparent)",
+        "border-left": "3px solid var(--acc)",
+        "border-radius": "10px",
+        "padding": "6px 10px"
+      },
+      "quoteNames": {
+        "color": "var(--acc)"
+      },
+      "richLinks": {
+        "color": "var(--acc)"
+      },
+      "codeBlocks": {
+        "background": "var(--card)",
+        "color": "var(--fg)",
+        "border-radius": "12px"
+      },
+      "fileCards": {
+        "background": "var(--card)",
+        "color": "var(--fg)",
+        "border-radius": "20px",
+        "border": "none",
+        "box-shadow": "none"
+      },
+      "shareCards": {
+        "background": "var(--card)",
+        "color": "var(--fg)",
+        "border-radius": "12px"
+      },
+      "dateLabels": {
+        "background": "var(--card2)",
+        "color": "var(--fg2)",
+        "border-radius": "16px",
+        "padding": "6px 8px",
+        "font-size": "12px",
+        "font-weight": "500"
+      },
+      "systemLabels": {
+        "background": "var(--card2)",
+        "color": "var(--fg2)",
+        "border-radius": "16px",
+        "padding": "6px 8px",
+        "font-size": "12px",
+        "font-weight": "500"
+      },
+      "jumpButtons": {
+        "background": "var(--acc-soft)",
+        "color": "var(--fg)",
+        "border-radius": "99px",
+        "width": "46px",
+        "height": "46px",
+        "box-shadow": "0 2px 6px #0002"
+      },
+      "composer": {
+        "background": "var(--bg)",
+        "color": "var(--fg)",
+        "border": "none",
+        "box-shadow": "none",
+        "padding": "8px 12px 12px"
+      },
+      "composerFrame": {
+        "background": "var(--card2)",
+        "color": "var(--fg)",
+        "border": "none",
+        "box-shadow": "none",
+        "border-radius": "24px",
+        "min-height": "48px",
+        "padding": "2px 6px",
+        "transition": "background-color 200ms cubic-bezier(0.4,0,0.2,1),border-radius 200ms cubic-bezier(0.4,0,0.2,1),color 200ms cubic-bezier(0.4,0,0.2,1),box-shadow 200ms cubic-bezier(0.4,0,0.2,1)"
+      },
+      "composerInput": {
+        "border": "none",
+        "box-shadow": "none",
+        "background": "transparent",
+        "font-size": "16px",
+        "font-weight": "400",
+        "color": "var(--fg)",
+        "line-height": "22px",
+        "max-height": "min(144px,35vh)",
+        "padding": "10px 4px"
+      },
+      "composerSend": {
+        "background": "var(--acc-soft)",
+        "color": "var(--fg)",
+        "width": "36px",
+        "height": "36px",
+        "border-radius": "99px",
+        "padding": "0",
+        "transition": "background-color 200ms cubic-bezier(0.4,0,0.2,1),border-radius 200ms cubic-bezier(0.4,0,0.2,1),color 200ms cubic-bezier(0.4,0,0.2,1),box-shadow 200ms cubic-bezier(0.4,0,0.2,1)"
+      },
+      "sendIcon": {
+        "width": "18px",
+        "height": "18px"
+      },
+      "composerTools": {
+        "background": "var(--card2)",
+        "color": "var(--fg)",
+        "border-radius": "14px",
+        "padding": "6px",
+        "box-shadow": "0 4px 18px #0002",
+        "border": "none"
+      },
+      "menus": {
+        "background": "var(--card2)",
+        "color": "var(--fg)",
+        "border-radius": "14px",
+        "padding": "6px",
+        "box-shadow": "0 4px 18px #0002",
+        "border": "none"
+      },
+      "aiPanel": {
+        "background": "var(--card2)",
+        "color": "var(--fg)",
+        "border-radius": "14px",
+        "padding": "6px",
+        "box-shadow": "0 4px 18px #0002",
+        "border": "none"
+      },
+      "searchResults": {
+        "background": "var(--card2)",
+        "color": "var(--fg)",
+        "border-radius": "14px",
+        "padding": "6px",
+        "box-shadow": "0 4px 18px #0002",
+        "border": "none"
+      },
+      "messageMenu": {
+        "background": "var(--card2)",
+        "color": "var(--fg)",
+        "border-radius": "14px",
+        "padding": "6px",
+        "box-shadow": "0 4px 18px #0002",
+        "border": "none"
+      },
+      "conversationMenu": {
+        "background": "var(--card2)",
+        "color": "var(--fg)",
+        "border-radius": "14px",
+        "padding": "6px",
+        "box-shadow": "0 4px 18px #0002",
+        "border": "none"
+      },
+      "headerMenu": {
+        "background": "var(--card2)",
+        "color": "var(--fg)",
+        "border-radius": "14px",
+        "padding": "6px",
+        "box-shadow": "0 4px 18px #0002",
+        "border": "none"
+      },
+      "searchItems": {
+        "border-radius": "10px",
+        "transition": "background-color 200ms cubic-bezier(0.4,0,0.2,1),border-radius 200ms cubic-bezier(0.4,0,0.2,1),color 200ms cubic-bezier(0.4,0,0.2,1),box-shadow 200ms cubic-bezier(0.4,0,0.2,1)",
+        "padding": "10px 14px"
+      },
+      "menuItems": {
+        "border-radius": "10px",
+        "transition": "background-color 200ms cubic-bezier(0.4,0,0.2,1),border-radius 200ms cubic-bezier(0.4,0,0.2,1),color 200ms cubic-bezier(0.4,0,0.2,1),box-shadow 200ms cubic-bezier(0.4,0,0.2,1)"
+      },
+      "settingsSidebar": {
+        "background": "var(--card)",
+        "color": "var(--fg)"
+      },
+      "botSidebars": {
+        "background": "var(--card)",
+        "color": "var(--fg)"
+      },
+      "settingsItems": {
+        "border-radius": "99px",
+        "transition": "background-color 200ms cubic-bezier(0.4,0,0.2,1),border-radius 200ms cubic-bezier(0.4,0,0.2,1),color 200ms cubic-bezier(0.4,0,0.2,1),box-shadow 200ms cubic-bezier(0.4,0,0.2,1)"
+      },
+      "contactTabs": {
+        "border-radius": "99px",
+        "transition": "background-color 200ms cubic-bezier(0.4,0,0.2,1),border-radius 200ms cubic-bezier(0.4,0,0.2,1),color 200ms cubic-bezier(0.4,0,0.2,1),box-shadow 200ms cubic-bezier(0.4,0,0.2,1)"
+      },
+      "botTabs": {
+        "border-radius": "99px",
+        "transition": "background-color 200ms cubic-bezier(0.4,0,0.2,1),border-radius 200ms cubic-bezier(0.4,0,0.2,1),color 200ms cubic-bezier(0.4,0,0.2,1),box-shadow 200ms cubic-bezier(0.4,0,0.2,1)"
+      },
+      "pinTabs": {
+        "border-radius": "99px",
+        "transition": "background-color 200ms cubic-bezier(0.4,0,0.2,1),border-radius 200ms cubic-bezier(0.4,0,0.2,1),color 200ms cubic-bezier(0.4,0,0.2,1),box-shadow 200ms cubic-bezier(0.4,0,0.2,1)"
+      },
+      "commandChip": {
+        "border-radius": "99px",
+        "transition": "background-color 200ms cubic-bezier(0.4,0,0.2,1),border-radius 200ms cubic-bezier(0.4,0,0.2,1),color 200ms cubic-bezier(0.4,0,0.2,1),box-shadow 200ms cubic-bezier(0.4,0,0.2,1)"
+      },
+      "settingsActions": {
+        "border-radius": "99px",
+        "transition": "background-color 200ms cubic-bezier(0.4,0,0.2,1),border-radius 200ms cubic-bezier(0.4,0,0.2,1),color 200ms cubic-bezier(0.4,0,0.2,1),box-shadow 200ms cubic-bezier(0.4,0,0.2,1)"
+      },
+      "cards": {
+        "background": "var(--card)",
+        "color": "var(--fg)",
+        "border-radius": "20px",
+        "border": "none",
+        "box-shadow": "none"
+      },
+      "settingsCards": {
+        "background": "var(--card)",
+        "color": "var(--fg)",
+        "border-radius": "22px",
+        "border": "none",
+        "box-shadow": "none"
+      },
+      "contactCards": {
+        "background": "var(--card)",
+        "color": "var(--fg)",
+        "border-radius": "16px",
+        "border": "none",
+        "box-shadow": "none"
+      },
+      "contactRequests": {
+        "background": "var(--card)",
+        "color": "var(--fg)",
+        "border-radius": "20px",
+        "border": "none",
+        "box-shadow": "none"
+      },
+      "posts": {
+        "background": "var(--card)",
+        "color": "var(--fg)",
+        "border-radius": "20px",
+        "border": "none",
+        "box-shadow": "none"
+      },
+      "profiles": {
+        "background": "var(--card)",
+        "color": "var(--fg)",
+        "border-radius": "20px",
+        "border": "none",
+        "box-shadow": "none"
+      },
+      "contactAvatars": {
+        "width": "44px",
+        "height": "44px",
+        "flex": "0 0 44px",
+        "object-fit": "cover",
+        "border-radius": "99px"
+      },
+      "dialogs": {
+        "background": "var(--card2)",
+        "color": "var(--fg)",
+        "border-radius": "28px",
+        "border": "none",
+        "box-shadow": "0 8px 30px #0003"
+      },
+      "actionPanels": {
+        "background": "var(--card2)",
+        "color": "var(--fg)",
+        "border-radius": "28px",
+        "border": "none",
+        "box-shadow": "0 8px 30px #0003"
+      },
+      "calls": {
+        "background": "var(--card2)",
+        "color": "var(--fg)",
+        "border-radius": "28px",
+        "border": "none",
+        "box-shadow": "0 8px 30px #0003"
+      },
+      "editors": {
+        "background": "var(--card)",
+        "color": "var(--fg)",
+        "border-radius": "16px"
+      },
+      "toasts": {
+        "background": "var(--fg)",
+        "color": "var(--bg)",
+        "border-radius": "14px"
+      }
+    },
+    "states": {
+      "fields": {
+        "focus": {
+          "box-shadow": "inset 0 0 0 2px var(--acc)"
+        }
+      },
+      "settingsFields": {
+        "focus": {
+          "box-shadow": "inset 0 0 0 2px var(--acc)"
+        }
+      },
+      "searchInput": {
+        "focus": {
+          "box-shadow": "inset 0 0 0 2px var(--acc)"
+        }
+      },
+      "settingsSearch": {
+        "focus": {
+          "box-shadow": "inset 0 0 0 2px var(--acc)"
+        }
+      },
+      "contactSearch": {
+        "focus": {
+          "box-shadow": "inset 0 0 0 2px var(--acc)"
+        }
+      },
+      "composerFrame": {
+        "focus": {
+          "box-shadow": "inset 0 0 0 1px var(--acc)"
+        }
+      },
+      "composerSend": {
+        "disabled": {
+          "opacity": "0.45"
+        }
+      },
+      "navigationItems": {
+        "hover": {
+          "background": "var(--card2)",
+          "color": "var(--fg)"
+        },
+        "selected": {
+          "background": "var(--acc-soft)",
+          "color": "var(--fg)"
+        },
+        "press": {
+          "border-radius": "12px",
+          "background": "color-mix(in srgb,var(--acc) 18%,var(--card))"
+        }
+      },
+      "settingsItems": {
+        "hover": {
+          "background": "var(--card2)",
+          "color": "var(--fg)"
+        },
+        "selected": {
+          "background": "var(--acc-soft)",
+          "color": "var(--fg)"
+        },
+        "press": {
+          "border-radius": "12px",
+          "background": "color-mix(in srgb,var(--acc) 18%,var(--card))"
+        }
+      },
+      "contactTabs": {
+        "hover": {
+          "background": "var(--card2)",
+          "color": "var(--fg)"
+        },
+        "selected": {
+          "background": "var(--acc-soft)",
+          "color": "var(--fg)"
+        },
+        "press": {
+          "border-radius": "12px",
+          "background": "color-mix(in srgb,var(--acc) 18%,var(--card))"
+        }
+      },
+      "botTabs": {
+        "hover": {
+          "background": "var(--card2)",
+          "color": "var(--fg)"
+        },
+        "selected": {
+          "background": "var(--acc-soft)",
+          "color": "var(--fg)"
+        },
+        "press": {
+          "border-radius": "12px",
+          "background": "color-mix(in srgb,var(--acc) 18%,var(--card))"
+        }
+      },
+      "pinTabs": {
+        "hover": {
+          "background": "var(--card2)",
+          "color": "var(--fg)"
+        },
+        "selected": {
+          "background": "var(--acc-soft)",
+          "color": "var(--fg)"
+        },
+        "press": {
+          "border-radius": "12px",
+          "background": "color-mix(in srgb,var(--acc) 18%,var(--card))"
+        }
+      },
+      "conversations": {
+        "hover": {
+          "background": "var(--card2)",
+          "color": "var(--fg)"
+        },
+        "selected": {
+          "background": "var(--acc-soft)",
+          "color": "var(--fg)"
+        },
+        "press": {
+          "border-radius": "12px",
+          "background": "color-mix(in srgb,var(--acc) 18%,var(--card))"
+        },
+        "compact": {
+          "padding": "8px",
+          "gap": "10px"
+        }
+      },
+      "menuItems": {
+        "hover": {
+          "background": "var(--card2)",
+          "color": "var(--fg)"
+        },
+        "selected": {
+          "background": "var(--acc-soft)",
+          "color": "var(--fg)"
+        },
+        "press": {
+          "border-radius": "12px",
+          "background": "color-mix(in srgb,var(--acc) 18%,var(--card))"
+        }
+      },
+      "searchItems": {
+        "hover": {
+          "background": "var(--card2)",
+          "color": "var(--fg)"
+        },
+        "selected": {
+          "background": "var(--acc-soft)",
+          "color": "var(--fg)"
+        },
+        "press": {
+          "border-radius": "12px",
+          "background": "color-mix(in srgb,var(--acc) 18%,var(--card))"
+        }
+      },
+      "contactCards": {
+        "hover": {
+          "background": "var(--card2)",
+          "color": "var(--fg)"
+        },
+        "selected": {
+          "background": "var(--acc-soft)",
+          "color": "var(--fg)"
+        },
+        "press": {
+          "border-radius": "12px",
+          "background": "color-mix(in srgb,var(--acc) 18%,var(--card))"
+        }
+      },
+      "headerActions": {
+        "hover": {
+          "background": "var(--card2)",
+          "color": "var(--fg)"
+        },
+        "selected": {
+          "background": "var(--acc-soft)",
+          "color": "var(--fg)"
+        },
+        "press": {
+          "border-radius": "12px",
+          "background": "color-mix(in srgb,var(--acc) 18%,var(--card))"
+        }
+      },
+      "composerButtons": {
+        "hover": {
+          "background": "var(--card2)",
+          "color": "var(--fg)"
+        },
+        "selected": {
+          "background": "var(--acc-soft)",
+          "color": "var(--fg)"
+        },
+        "press": {
+          "border-radius": "12px",
+          "background": "color-mix(in srgb,var(--acc) 18%,var(--card))"
+        }
+      },
+      "conversationAvatars": {
+        "compact": {
+          "width": "44px",
+          "height": "44px",
+          "flex": "0 0 44px",
+          "object-fit": "cover",
+          "border-radius": "99px"
+        }
+      },
+      "messageRows": {
+        "compact": {
+          "max-width": "94%"
+        }
+      },
+      "selectedConversations": {
+        "hover": {
+          "background": "var(--acc-soft)"
+        }
+      }
+    },
+    "tracks": {
+      "incoming": {
+        "duration": 220,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "frames": [
+          {
+            "y": 10,
+            "opacity": 0
+          },
+          {
+            "y": 0,
+            "opacity": 1
+          }
+        ]
+      },
+      "outgoing": {
+        "duration": 220,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "frames": [
+          {
+            "y": 10,
+            "opacity": 0
+          },
+          {
+            "y": 0,
+            "opacity": 1
+          }
+        ]
+      },
+      "screen": {
+        "duration": 280,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "frames": [
+          {
+            "x": 22,
+            "opacity": 0
+          },
+          {
+            "x": 0,
+            "opacity": 1
+          }
+        ]
+      },
+      "ripple": {
+        "duration": 360,
+        "easing": "cubic-bezier(0.4,0,0.2,1)"
+      },
+      "navigationIcon": {
+        "duration": 180,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "hover": {
+          "scale": 1.04
+        },
+        "press": {
+          "scale": 0.92
+        }
+      },
+      "actionIcon": {
+        "duration": 180,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "hover": {
+          "scale": 1.04
+        },
+        "press": {
+          "scale": 0.92
+        }
+      },
+      "jumpIcon": {
+        "duration": 180,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "hover": {
+          "scale": 1.04
+        },
+        "press": {
+          "scale": 0.92
+        }
+      },
+      "avatar": {
+        "duration": 180,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "hover": {
+          "scale": 1.04
+        },
+        "press": {
+          "scale": 0.92
+        }
+      },
+      "senderAvatar": {
+        "duration": 180,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "hover": {
+          "scale": 1.04
+        },
+        "press": {
+          "scale": 0.92
+        }
+      },
+      "tabs": {
+        "duration": 180,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "hover": {
+          "scale": 1.04
+        },
+        "press": {
+          "scale": 0.92
+        }
+      },
+      "contact": {
+        "duration": 180,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "hover": {
+          "scale": 1.04
+        },
+        "press": {
+          "scale": 0.92
+        }
+      },
+      "media": {
+        "duration": 180,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "hover": {
+          "scale": 1.04
+        },
+        "press": {
+          "scale": 0.92
+        }
+      },
+      "play": {
+        "duration": 180,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "hover": {
+          "scale": 1.04
+        },
+        "press": {
+          "scale": 0.92
+        }
+      },
+      "quote": {
+        "duration": 180,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "hover": {
+          "scale": 1.04
+        },
+        "press": {
+          "scale": 0.92
+        }
+      },
+      "toolsIcon": {
+        "duration": 200,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "selected": {
+          "rotate": 45
+        },
+        "press": {
+          "scale": 0.9
+        }
+      },
+      "switchKnob": {
+        "duration": 200,
+        "easing": "cubic-bezier(0.4,0,0.2,1)"
+      },
+      "sendIcon": {
+        "duration": 200,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "frames": [
+          {
+            "opacity": 0
+          },
+          {
+            "opacity": 1
+          }
+        ],
+        "press": {
+          "scale": 0.88
+        }
+      },
+      "viewer": {
+        "duration": 200,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "frames": [
+          {
+            "y": 8,
+            "opacity": 0
+          },
+          {
+            "y": 0,
+            "opacity": 1
+          }
+        ]
+      },
+      "viewerBar": {
+        "duration": 200,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "frames": [
+          {
+            "y": 8,
+            "opacity": 0
+          },
+          {
+            "y": 0,
+            "opacity": 1
+          }
+        ]
+      },
+      "selection": {
+        "duration": 200,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "frames": [
+          {
+            "y": 8,
+            "opacity": 0
+          },
+          {
+            "y": 0,
+            "opacity": 1
+          }
+        ]
+      },
+      "checkmark": {
+        "duration": 200,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "frames": [
+          {
+            "y": 8,
+            "opacity": 0
+          },
+          {
+            "y": 0,
+            "opacity": 1
+          }
+        ]
+      },
+      "toolbar": {
+        "duration": 200,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "frames": [
+          {
+            "y": 8,
+            "opacity": 0
+          },
+          {
+            "y": 0,
+            "opacity": 1
+          }
+        ]
+      },
+      "composerMenu": {
+        "duration": 200,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "frames": [
+          {
+            "y": 8,
+            "opacity": 0
+          },
+          {
+            "y": 0,
+            "opacity": 1
+          }
+        ]
+      },
+      "settingsEnter": {
+        "duration": 260,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "frames": [
+          {
+            "x": 18,
+            "opacity": 0
+          },
+          {
+            "x": 0,
+            "opacity": 1
+          }
+        ]
+      },
+      "settingsLeave": {
+        "duration": 180,
+        "easing": "cubic-bezier(0.4,0,0.2,1)",
+        "frames": [
+          {
+            "x": 0,
+            "opacity": 1
+          },
+          {
+            "x": -12,
+            "opacity": 0
+          }
+        ]
+      }
+    },
+    "icons": {
+      "send": "M4 4L21 12L4 20L6 12Z M6 12H14",
+      "search": "M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21",
+      "chat": "M6 3H18Q21 3 21 6V15Q21 18 18 18H8L3 21V6Q3 3 6 3Z M8 8H16M8 12H13",
+      "menu": "M4 6H20M4 12H20M4 18H20"
+    },
+    "surfaceMotion": {
+      "dialogs": {
+        "enter": {
+          "effect": "scale",
+          "amount": 6,
+          "duration": 260,
+          "delay": 0,
+          "easing": "cubic-bezier(0.4,0,0.2,1)"
+        }
+      },
+      "profiles": {
+        "enter": {
+          "effect": "scale",
+          "amount": 6,
+          "duration": 260,
+          "delay": 0,
+          "easing": "cubic-bezier(0.4,0,0.2,1)"
+        }
+      },
+      "calls": {
+        "enter": {
+          "effect": "scale",
+          "amount": 6,
+          "duration": 260,
+          "delay": 0,
+          "easing": "cubic-bezier(0.4,0,0.2,1)"
+        }
+      },
+      "actionPanels": {
+        "enter": {
+          "effect": "scale",
+          "amount": 6,
+          "duration": 260,
+          "delay": 0,
+          "easing": "cubic-bezier(0.4,0,0.2,1)"
+        }
+      },
+      "menus": {
+        "enter": {
+          "effect": "scale",
+          "amount": 5,
+          "duration": 200,
+          "delay": 0,
+          "easing": "cubic-bezier(0.4,0,0.2,1)"
+        }
+      },
+      "searchResults": {
+        "enter": {
+          "effect": "scale",
+          "amount": 5,
+          "duration": 200,
+          "delay": 0,
+          "easing": "cubic-bezier(0.4,0,0.2,1)"
+        }
+      },
+      "aiPanel": {
+        "enter": {
+          "effect": "scale",
+          "amount": 5,
+          "duration": 200,
+          "delay": 0,
+          "easing": "cubic-bezier(0.4,0,0.2,1)"
+        }
+      },
+      "jumpButtons": {
+        "enter": {
+          "effect": "rise",
+          "amount": 10,
+          "duration": 200,
+          "delay": 0,
+          "easing": "cubic-bezier(0.4,0,0.2,1)"
+        }
+      },
+      "toasts": {
+        "enter": {
+          "effect": "rise",
+          "amount": 10,
+          "duration": 200,
+          "delay": 0,
+          "easing": "cubic-bezier(0.4,0,0.2,1)"
+        }
+      },
+      "replyBar": {
+        "enter": {
+          "effect": "rise",
+          "amount": 10,
+          "duration": 200,
+          "delay": 0,
+          "easing": "cubic-bezier(0.4,0,0.2,1)"
+        }
+      },
+      "composerTools": {
+        "enter": {
+          "effect": "rise",
+          "amount": 10,
+          "duration": 200,
+          "delay": 0,
+          "easing": "cubic-bezier(0.4,0,0.2,1)"
+        }
+      },
+      "chatViewport": {
+        "enter": {
+          "effect": "fade",
+          "amount": 0,
+          "duration": 200,
+          "delay": 0,
+          "easing": "cubic-bezier(0.4,0,0.2,1)"
+        }
+      }
+    },
+    "interactions": {
+      "navigation": "rail",
+      "composer": "inline",
+      "messageMeta": "above",
+      "messageDoubleClick": "reply",
+      "chatHeaderClick": "details",
+      "searchShortcut": "ctrl+k",
+      "showChatSearch": true,
+      "focusOnChat": true,
+      "ripple": true,
+      "desktopControls": true
+    },
+    "motion": {
+      "enabled": true,
+      "duration": 200,
+      "easing": "cubic-bezier(0.4,0,0.2,1)",
+      "enter": "none",
+      "hover": false,
+      "press": true
+    },
+    "layouts": [
+      {
+        "id": "wide",
+        "name": "宽屏双栏",
+        "nodes": {
+          "workspace": {
+            "style": {
+              "grid-template-columns": "80px minmax(0,1fr)"
+            },
+            "compactStyle": {
+              "grid-template-columns": "52px minmax(0,1fr)"
+            }
+          },
+          "conversations": {
+            "style": {
+              "width": "clamp(292px,29vw,400px)",
+              "flex": "0 0 auto"
+            },
+            "compactStyle": {
+              "width": "90%"
+            }
+          }
+        }
+      },
+      {
+        "id": "compact",
+        "name": "紧凑双栏",
+        "nodes": {
+          "workspace": {
+            "style": {
+              "grid-template-columns": "64px minmax(0,1fr)"
+            },
+            "compactStyle": {
+              "grid-template-columns": "52px minmax(0,1fr)"
+            }
+          },
+          "conversations": {
+            "style": {
+              "width": "clamp(250px,25vw,320px)",
+              "flex": "0 0 auto"
+            },
+            "compactStyle": {
+              "width": "90%"
+            }
+          }
+        }
+      }
+    ],
+    "defaultLayout": "wide"
+  },
+  "groupInterval": 60000,
+  "dynamicColors": {
+    "person": {
+      "source": "sender",
+      "seed": "#7c4dff",
+      "samples": 20
+    }
+  },
+  "components": {
+    "conversations": {
+      "when": [
+        ">",
+        [
+          "get",
+          "app.windowWidth"
+        ],
+        860
+      ],
+      "split": {
+        "axis": "x",
+        "min": 252,
+        "max": 420,
+        "snap": 4
+      }
+    },
+    "bubble": {
+      "style": {
+        "borderTopLeftRadius": [
+          "if",
+          [
+            "get",
+            "message.isSelf"
+          ],
+          "18px",
+          [
+            "if",
+            [
+              "or",
+              [
+                "get",
+                "message.isMiddle"
+              ],
+              [
+                "get",
+                "message.isLast"
+              ]
+            ],
+            "4.5px",
+            "18px"
+          ]
+        ],
+        "borderTopRightRadius": [
+          "if",
+          [
+            "get",
+            "message.isSelf"
+          ],
+          [
+            "if",
+            [
+              "or",
+              [
+                "get",
+                "message.isMiddle"
+              ],
+              [
+                "get",
+                "message.isLast"
+              ]
+            ],
+            "4.5px",
+            "18px"
+          ],
+          "18px"
+        ],
+        "borderBottomLeftRadius": [
+          "if",
+          [
+            "get",
+            "message.isSelf"
+          ],
+          "18px",
+          [
+            "if",
+            [
+              "or",
+              [
+                "get",
+                "message.isFirst"
+              ],
+              [
+                "get",
+                "message.isMiddle"
+              ]
+            ],
+            "4.5px",
+            "0px"
+          ]
+        ],
+        "borderBottomRightRadius": [
+          "if",
+          [
+            "get",
+            "message.isSelf"
+          ],
+          [
+            "if",
+            [
+              "or",
+              [
+                "get",
+                "message.isFirst"
+              ],
+              [
+                "get",
+                "message.isMiddle"
+              ]
+            ],
+            "4.5px",
+            "0px"
+          ],
+          "18px"
+        ],
+        "background": [
+          "if",
+          [
+            "get",
+            "message.isSelected"
+          ],
+          [
+            "mix",
+            [
+              "get",
+              "color.person.surface"
+            ],
+            [
+              "get",
+              "color.person.primary"
+            ],
+            0.3
+          ],
+          [
+            "if",
+            [
+              "get",
+              "message.isHighlighted"
+            ],
+            [
+              "mix",
+              [
+                "get",
+                "color.person.surface"
+              ],
+              [
+                "get",
+                "color.person.primary"
+              ],
+              0.2
+            ],
+            [
+              "if",
+              [
+                "get",
+                "message.isSelf"
+              ],
+              [
+                "mix",
+                [
+                  "get",
+                  "color.person.surface"
+                ],
+                [
+                  "get",
+                  "color.person.primaryContainer"
+                ],
+                0.9
+              ],
+              [
+                "mix",
+                [
+                  "get",
+                  "color.person.surface"
+                ],
+                [
+                  "get",
+                  "color.person.primary"
+                ],
+                0.11
+              ]
+            ]
+          ]
+        ],
+        "color": [
+          "get",
+          "color.person.onSurface"
+        ],
+        "padding": [
+          "if",
+          [
+            "get",
+            "message.hasAttachments"
+          ],
+          "4px",
+          "8px 12px"
+        ],
+        "transition": "border-radius 180ms ease, background-color 200ms ease, color 200ms ease"
+      }
+    },
+    "avatar": {
+      "style": {
+        "visibility": [
+          "if",
+          [
+            "or",
+            [
+              "get",
+              "message.isFirst"
+            ],
+            [
+              "get",
+              "message.isMiddle"
+            ]
+          ],
+          "hidden",
+          "visible"
+        ],
+        "alignSelf": "flex-end",
+        "borderRadius": "50%",
+        "width": "36px",
+        "height": "36px",
+        "flex": "0 0 36px"
+      }
+    },
+    "nickname": {
+      "style": {
+        "color": [
+          "get",
+          "color.person.primary"
+        ],
+        "fontWeight": "600"
+      }
+    },
+    "meta": {
+      "when": [
+        "and",
+        [
+          "or",
+          [
+            "get",
+            "message.isMiddle"
+          ],
+          [
+            "get",
+            "message.isLast"
+          ]
+        ],
+        [
+          "not",
+          [
+            "get",
+            "message.hasTags"
+          ]
+        ],
+        [
+          "==",
+          [
+            "get",
+            "message.status"
+          ],
+          "sent"
+        ],
+        [
+          "not",
+          [
+            "get",
+            "message.isEdited"
+          ]
+        ]
+      ],
+      "style": {
+        "display": "none"
+      }
+    },
+    "quote": {
+      "style": {
+        "borderLeftColor": [
+          "get",
+          "color.person.primary"
+        ],
+        "background": [
+          "mix",
+          [
+            "get",
+            "color.person.surface"
+          ],
+          [
+            "get",
+            "color.person.primary"
+          ],
+          0.16
+        ],
+        "borderRadius": "10px"
+      }
+    },
+    "message": {
+      "style": {
+        "alignItems": "flex-end",
+        "gap": "8px",
+        "translate": [
+          "+",
+          [
+            "*",
+            [
+              "get",
+              "gesture.progress"
+            ],
+            44
+          ],
+          "px"
+        ],
+        "transition": [
+          "if",
+          [
+            ">",
+            [
+              "get",
+              "gesture.progress"
+            ],
+            0
+          ],
+          "none",
+          "translate 240ms cubic-bezier(0.2,0,0,1)"
+        ]
+      }
+    },
+    "tags": {
+      "style": {
+        "maxWidth": "100%",
+        "gap": "4px"
+      }
+    },
+    "status": {
+      "when": [
+        "==",
+        [
+          "get",
+          "message.status"
+        ],
+        "failed"
+      ],
+      "style": {
+        "color": [
+          "get",
+          "color.person.error"
+        ],
+        "fontWeight": "600"
+      }
+    },
+    "conversation": {
+      "style": {
+        "translate": [
+          "+",
+          [
+            "*",
+            [
+              "get",
+              "gesture.progress"
+            ],
+            -36
+          ],
+          "px"
+        ],
+        "transition": "translate 160ms ease-out, background-color 200ms ease"
+      }
+    },
+    "pin": {
+      "target": "conversation",
+      "when": [
+        "get",
+        "conversation.pinned"
+      ],
+      "style": {
+        "borderRightStyle": "solid",
+        "borderRightWidth": "3px",
+        "borderRightColor": [
+          "get",
+          "color.person.primary"
+        ]
+      }
+    },
+    "composer-text": {
+      "placeholder": [
+        "if",
+        [
+          "get",
+          "composer.isEditing"
+        ],
+        "编辑消息…",
+        [
+          "if",
+          [
+            "get",
+            "composer.hasAttachments"
+          ],
+          "添加说明…",
+          [
+            "if",
+            [
+              "get",
+              "composer.hasReply"
+            ],
+            "输入回复…",
+            "输入消息…"
+          ]
+        ]
+      ]
+    },
+    "composer-frame": {
+      "style": {
+        "borderRadius": [
+          "if",
+          [
+            "or",
+            [
+              "get",
+              "composer.hasReply"
+            ],
+            [
+              "get",
+              "composer.isEditing"
+            ]
+          ],
+          "16px",
+          "24px"
+        ],
+        "transition": "border-radius 200ms ease, box-shadow 200ms ease"
+      }
+    },
+    "send-button": {
+      "style": {
+        "background": [
+          "if",
+          [
+            "or",
+            [
+              "get",
+              "composer.hasText"
+            ],
+            [
+              "get",
+              "composer.hasAttachments"
+            ]
+          ],
+          [
+            "get",
+            "color.person.primary"
+          ],
+          [
+            "get",
+            "color.person.surfaceVariant"
+          ]
+        ],
+        "color": [
+          "if",
+          [
+            "or",
+            [
+              "get",
+              "composer.hasText"
+            ],
+            [
+              "get",
+              "composer.hasAttachments"
+            ]
+          ],
+          [
+            "get",
+            "color.person.onPrimary"
+          ],
+          [
+            "get",
+            "color.person.onSurfaceVariant"
+          ]
+        ],
+        "borderRadius": [
+          "if",
+          [
+            "get",
+            "composer.hasText"
+          ],
+          "12px",
+          "18px"
+        ],
+        "transition": "border-radius 200ms ease, background-color 200ms ease, color 200ms ease"
+      }
+    }
+  },
+  "actions": {
+    "reply": [
+      {
+        "do": "message.reply"
+      }
+    ],
+    "select": [
+      {
+        "do": "message.select"
+      }
+    ],
+    "menu": [
+      {
+        "do": "conversation.openMenu"
+      }
+    ]
+  },
+  "gestures": {
+    "reply": {
+      "target": "message",
+      "event": "swipe",
+      "direction": "right",
+      "distance": 72,
+      "threshold": 12,
+      "button": 0,
+      "action": "reply",
+      "when": [
+        "not",
+        [
+          "get",
+          "message.isRecalled"
+        ]
+      ]
+    },
+    "select": {
+      "target": "message",
+      "event": "longpress",
+      "duration": 500,
+      "button": 0,
+      "action": "select",
+      "consume": true
+    },
+    "menu": {
+      "target": "conversation",
+      "event": "swipe",
+      "direction": "left",
+      "distance": 80,
+      "threshold": 12,
+      "button": 0,
+      "action": "menu",
+      "consume": true
+    }
+  },
+  "physics": {
+    "soft": {
+      "type": "spring",
+      "stiffness": 310,
+      "dampingRatio": 0.78
+    }
+  },
+  "animations": {
+    "bounce": {
+      "extends": "soft",
+      "duration": 320,
+      "frames": [
+        {
+          "transform": "scale(0.89)"
+        },
+        {
+          "transform": "scale(1)"
+        }
+      ]
+    },
+    "pulse": {
+      "extends": "soft",
+      "duration": 290,
+      "frames": [
+        {
+          "transform": "scale(0.98)"
+        },
+        {
+          "transform": "scale(1)"
+        }
+      ]
+    }
+  },
+  "transitions": {
+    "button": {
+      "target": "send-button",
+      "event": "pointerup",
+      "animation": "bounce"
+    },
+    "selected": {
+      "target": "message",
+      "event": "message.selected",
+      "animation": "pulse"
+    },
+    "highlight": {
+      "target": "message",
+      "event": "message.highlighted",
+      "animation": "pulse"
+    }
+  },
+  "navigation": {
+    "rememberScroll": [
+      "page:ui-settings:body"
+    ],
+    "historyLimit": 24
+  }
+}

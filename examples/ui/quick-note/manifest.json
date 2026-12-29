@@ -1,0 +1,22 @@
+{
+  "format": "yh-ui-component",
+  "version": 1,
+  "id": "example.quick-note",
+  "name": "快捷便笺",
+  "description": "编辑文字，一键填入老大的真实聊天输入框。",
+  "entry": "index.html",
+  "permissions": ["composer.write"],
+  "motion": {
+    "enter": {"effect":"rise","duration":160,"delay":0,"easing":"ease-out","amount":6}
+  },
+  "controlMotion": {
+    "fill": {
+      "label":"填入输入框",
+      "motion":{"hover":{"effect":"lift","duration":140,"delay":0,"easing":"ease-out","amount":3}}
+    }
+  },
+  "properties": {
+    "title": {"type":"string", "label":"标题", "default":"写下一点想法"},
+    "accent": {"type":"color", "label":"强调色", "default":"#8b7aff"}
+  }
+}

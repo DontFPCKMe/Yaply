@@ -1,0 +1,1112 @@
+{
+  "format": "yh-ui-component",
+  "version": 1,
+  "id": "external.tgdeep",
+  "name": "TG Desktop · 深海 1.0.77",
+  "description": "Windows 深色双栏 · 1.0.77",
+  "entry": "index.html",
+  "files": {
+    "index.html": "<p>蓝湾 · 请在 UI 设置中应用设计</p>"
+  },
+  "permissions": [],
+  "properties": {},
+  "design": {
+    "name": "TG Desktop · 深海 1.0.77",
+    "palette": {
+      "bg": "#0E1621",
+      "card": "#17212B",
+      "card2": "#202B36",
+      "rail": "#17212B",
+      "fg": "#F5F5F5",
+      "fg2": "#708499",
+      "line": "#223241",
+      "line2": "#324457",
+      "acc": "#5288C1",
+      "acc2": "#6AB3F3",
+      "link": "#6AB3F3",
+      "bubble": "#182533",
+      "acc-soft": "#203449",
+      "on-acc": "#FFFFFF"
+    },
+    "darkPalette": {
+      "bg": "#0E1621",
+      "card": "#17212B",
+      "card2": "#202B36",
+      "rail": "#17212B",
+      "fg": "#F5F5F5",
+      "fg2": "#708499",
+      "line": "#223241",
+      "line2": "#324457",
+      "acc": "#5288C1",
+      "acc2": "#6AB3F3",
+      "link": "#6AB3F3",
+      "bubble": "#182533",
+      "acc-soft": "#203449",
+      "on-acc": "#FFFFFF"
+    },
+    "surfaces": {
+      "workspace": {
+        "font-family": "\"Segoe UI\", \"Microsoft YaHei UI\", sans-serif",
+        "background": "var(--bg)",
+        "color": "var(--fg)",
+        "--yh-drawer-time": "210ms",
+        "--yh-selected": "#4493da",
+        "--yh-media-inset": "5px",
+        "--yh-settings-width": "748px"
+      },
+      "navigation": {
+        "background": "var(--card)",
+        "padding": "12px 0",
+        "gap": "9px"
+      },
+      "navigationItems": {
+        "color": "var(--fg2)",
+        "height": "48px",
+        "padding": "0 24px"
+      },
+      "navigationAvatar": {
+        "border-radius": "50%"
+      },
+      "navigationBadges": {
+        "background": "var(--acc)",
+        "color": "var(--on-acc)"
+      },
+      "accountStrip": {
+        "position": "absolute",
+        "right": "10px",
+        "top": "11px",
+        "padding": "0",
+        "border": "0",
+        "order": "1"
+      },
+      "accountAvatar": {
+        "display": "none"
+      },
+      "accountDetails": {
+        "display": "none"
+      },
+      "addContact": {
+        "width": "34px",
+        "height": "34px",
+        "background": "var(--card2)",
+        "border-radius": "50%",
+        "border": "none",
+        "color": "var(--fg2)"
+      },
+      "dateContainers": {
+        "padding": "0",
+        "border": "0",
+        "background": "transparent"
+      },
+      "sidebar": {
+        "background": "var(--card)"
+      },
+      "searchArea": {
+        "margin-right": "48px",
+        "padding": "9px 6px 9px 10px",
+        "height": "56px",
+        "box-sizing": "border-box"
+      },
+      "searchResults": {
+        "background": "var(--card)",
+        "border-radius": "12px"
+      },
+      "conversationList": {
+        "padding": "0",
+        "scrollbar-width": "thin"
+      },
+      "conversationNames": {
+        "font-size": "15px",
+        "font-weight": "600",
+        "color": "var(--fg)"
+      },
+      "mutedBadges": {
+        "background": "#9caebc",
+        "color": "#fff"
+      },
+      "selectedConversationText": {
+        "color": "#ffffff",
+        "opacity": "1"
+      },
+      "conversationGroups": {
+        "background": "var(--card)",
+        "color": "var(--fg2)",
+        "border-radius": "0",
+        "padding": "7px 14px"
+      },
+      "chatHeading": {
+        "flex-direction": "column",
+        "align-items": "flex-start",
+        "gap": "2px"
+      },
+      "chatTitle": {
+        "font-size": "15px",
+        "font-weight": "600",
+        "color": "var(--fg)",
+        "max-width": "100%"
+      },
+      "chatSubtitle": {
+        "font-size": "12px",
+        "color": "var(--fg2)",
+        "overflow": "hidden",
+        "text-overflow": "ellipsis",
+        "max-width": "100%"
+      },
+      "headerActions": {
+        "border": "0",
+        "background": "transparent",
+        "border-radius": "19px",
+        "color": "var(--fg2)",
+        "min-width": "36px",
+        "height": "36px"
+      },
+      "pickedMessages": {
+        "outline": "2px solid var(--acc)"
+      },
+      "quotes": {
+        "border-left": "3px solid var(--acc)",
+        "border-radius": "5px",
+        "background": "var(--acc-soft)",
+        "padding": "5px 9px"
+      },
+      "quoteNames": {
+        "color": "var(--link)",
+        "font-weight": "600"
+      },
+      "richLinks": {
+        "color": "var(--link)"
+      },
+      "jumpButtons": {
+        "border-radius": "22px",
+        "background": "var(--card)",
+        "color": "var(--acc)",
+        "box-shadow": "0 2px 8px #0002"
+      },
+      "replyBar": {
+        "border-left": "3px solid var(--acc)",
+        "background": "var(--card2)",
+        "border-radius": "5px"
+      },
+      "menus": {
+        "border-radius": "12px",
+        "background": "var(--card)",
+        "border": "1px solid var(--line)",
+        "padding": "5px",
+        "box-shadow": "0 6px 22px #0002"
+      },
+      "menuItems": {
+        "border-radius": "7px",
+        "padding": "8px 12px"
+      },
+      "dialogs": {
+        "border-radius": "14px",
+        "box-shadow": "0 8px 32px #0003"
+      },
+      "settingsSidebar": {
+        "background": "var(--card)"
+      },
+      "settingsItems": {
+        "border-radius": "7px",
+        "padding": "0 12px",
+        "height": "40px",
+        "gap": "13px",
+        "margin": "1px 0",
+        "font-size": "14px",
+        "border": "0",
+        "box-shadow": "none",
+        "background": "transparent",
+        "color": "var(--fg)"
+      },
+      "settingsCards": {
+        "border": "0",
+        "border-radius": "10px",
+        "background": "var(--card)",
+        "box-shadow": "none",
+        "margin-bottom": "12px"
+      },
+      "contactCards": {
+        "background": "var(--card)",
+        "border-radius": "12px"
+      },
+      "contactAvatars": {
+        "border-radius": "50%"
+      },
+      "toasts": {
+        "border-radius": "18px"
+      },
+      "settingsSearch": {
+        "border-radius": "22px",
+        "background": "var(--card2)",
+        "border": "1px solid transparent",
+        "height": "34px",
+        "margin": "0 4px",
+        "padding": "0 12px"
+      },
+      "settingsGroup": {
+        "color": "#1266a1",
+        "font-weight": "600",
+        "font-size": "12px",
+        "margin": "16px 12px 5px"
+      },
+      "settingsActions": {
+        "border": "0",
+        "border-radius": "7px",
+        "min-height": "34px",
+        "font-size": "13px",
+        "font-weight": "500",
+        "padding": "6px 13px",
+        "color": "#1266a1",
+        "background": "var(--acc-soft)",
+        "box-shadow": "none"
+      },
+      "settingsPrimary": {
+        "background": "#1477bb",
+        "color": "var(--on-acc)"
+      },
+      "settingsFields": {
+        "background": "var(--card2)",
+        "border": "1px solid transparent",
+        "border-radius": "7px",
+        "padding": "7px 12px",
+        "font-size": "13px",
+        "height": "36px"
+      },
+      "buttons": {
+        "font-weight": "500",
+        "letter-spacing": "0px",
+        "box-shadow": "none"
+      },
+      "chatViewport": {
+        "background": "#0E1621"
+      }
+    },
+    "states": {
+      "workspace": {
+        "dark": {
+          "--yh-selected": "#2b5278"
+        }
+      },
+      "settingsItems": {
+        "hover": {
+          "background": "var(--card2)"
+        },
+        "selected": {
+          "background": "var(--acc-soft)",
+          "color": "var(--acc)"
+        },
+        "press": {
+          "background": "var(--acc-soft)"
+        },
+        "compact": {
+          "padding": "8px 12px",
+          "height": "40px"
+        }
+      },
+      "contactTabs": {
+        "hover": {
+          "background": "var(--card2)"
+        },
+        "selected": {
+          "background": "var(--acc-soft)",
+          "color": "var(--acc)"
+        },
+        "press": {
+          "background": "var(--acc-soft)"
+        }
+      },
+      "navigationItems": {
+        "hover": {
+          "background": "var(--card2)"
+        },
+        "selected": {
+          "background": "var(--acc-soft)",
+          "color": "var(--acc)"
+        },
+        "press": {
+          "background": "var(--acc-soft)"
+        }
+      },
+      "botTabs": {
+        "hover": {
+          "background": "var(--card2)"
+        },
+        "selected": {
+          "background": "var(--acc-soft)",
+          "color": "var(--acc)"
+        },
+        "press": {
+          "background": "var(--acc-soft)"
+        }
+      },
+      "menuItems": {
+        "hover": {
+          "background": "var(--card2)"
+        },
+        "selected": {
+          "background": "var(--acc-soft)",
+          "color": "var(--acc)"
+        },
+        "press": {
+          "background": "var(--acc-soft)"
+        }
+      },
+      "headerActions": {
+        "hover": {
+          "background": "var(--card2)"
+        },
+        "selected": {
+          "background": "var(--acc-soft)",
+          "color": "var(--acc)"
+        },
+        "press": {
+          "background": "var(--acc-soft)"
+        }
+      },
+      "drawerButton": {
+        "hover": {
+          "background": "var(--card2)"
+        },
+        "selected": {
+          "background": "var(--acc-soft)",
+          "color": "var(--acc)"
+        },
+        "press": {
+          "background": "var(--acc-soft)"
+        }
+      },
+      "settingsSearch": {
+        "focus": {
+          "border-color": "var(--acc)",
+          "background": "var(--card)",
+          "box-shadow": "0 0 0 1px var(--acc)"
+        }
+      },
+      "settingsFields": {
+        "focus": {
+          "border-color": "var(--acc)"
+        }
+      },
+      "settingsActions": {
+        "hover": {
+          "background": "#1477bb",
+          "color": "#ffffff"
+        },
+        "press": {
+          "background": "#0e639f",
+          "color": "#ffffff"
+        },
+        "disabled": {
+          "opacity": "0.45"
+        },
+        "dark": {
+          "color": "var(--acc)"
+        }
+      },
+      "settingsPrimary": {
+        "hover": {
+          "background": "#0e639f",
+          "color": "#ffffff"
+        },
+        "dark": {
+          "background": "var(--acc)",
+          "color": "var(--on-acc)"
+        }
+      },
+      "settingsGroup": {
+        "dark": {
+          "color": "var(--acc)"
+        }
+      }
+    },
+    "surfaceMotion": {
+      "chatViewport": {
+        "enter": {
+          "effect": "fromRight",
+          "amount": 18,
+          "duration": 205,
+          "delay": 0,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "menus": {
+        "enter": {
+          "effect": "scale",
+          "amount": 5,
+          "duration": 155,
+          "delay": 0,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "replyBar": {
+        "enter": {
+          "effect": "rise",
+          "amount": 7,
+          "duration": 160,
+          "delay": 0,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "jumpButtons": {
+        "enter": {
+          "effect": "grow",
+          "amount": 6,
+          "duration": 180,
+          "delay": 0,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        },
+        "press": {
+          "effect": "scale",
+          "amount": 7,
+          "duration": 110,
+          "delay": 0,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "dialogs": {
+        "enter": {
+          "effect": "scale",
+          "amount": 4,
+          "duration": 190,
+          "delay": 0,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "toasts": {
+        "enter": {
+          "effect": "rise",
+          "amount": 8,
+          "duration": 160,
+          "delay": 0,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "searchResults": {
+        "enter": {
+          "effect": "drop",
+          "amount": 6,
+          "duration": 160,
+          "delay": 0,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "navigationItems": {
+        "press": {
+          "effect": "scale",
+          "amount": 2,
+          "duration": 110,
+          "delay": 0,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "drawerButton": {
+        "press": {
+          "effect": "scale",
+          "amount": 7,
+          "duration": 110,
+          "delay": 0,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "headerActions": {
+        "press": {
+          "effect": "scale",
+          "amount": 7,
+          "duration": 110,
+          "delay": 0,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "addContact": {
+        "press": {
+          "effect": "scale",
+          "amount": 7,
+          "duration": 110,
+          "delay": 0,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "buttons": {
+        "press": {
+          "effect": "scale",
+          "amount": 7,
+          "duration": 110,
+          "delay": 0,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "settingsItems": {
+        "press": {
+          "effect": "scale",
+          "amount": 2,
+          "duration": 110,
+          "delay": 0,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "menuItems": {
+        "press": {
+          "effect": "scale",
+          "amount": 2,
+          "duration": 110,
+          "delay": 0,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "searchInput": {
+        "focus": {
+          "effect": "grow",
+          "amount": 1,
+          "duration": 195,
+          "delay": 0,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "conversations": {
+        "press": {
+          "effect": "scale",
+          "amount": 1,
+          "duration": 95,
+          "delay": 0,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "searchItems": {
+        "press": {
+          "effect": "scale",
+          "amount": 1,
+          "duration": 95,
+          "delay": 0,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "contactTabs": {
+        "press": {
+          "effect": "scale",
+          "amount": 1,
+          "duration": 95,
+          "delay": 0,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "actionPanels": {
+        "enter": {
+          "effect": "scale",
+          "duration": 180,
+          "delay": 0,
+          "amount": 6,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "messageMenu": {
+        "enter": {
+          "effect": "scale",
+          "duration": 180,
+          "delay": 0,
+          "amount": 6,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "conversationMenu": {
+        "enter": {
+          "effect": "scale",
+          "duration": 180,
+          "delay": 0,
+          "amount": 6,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "headerMenu": {
+        "enter": {
+          "effect": "scale",
+          "duration": 180,
+          "delay": 0,
+          "amount": 6,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "aiPanel": {
+        "enter": {
+          "effect": "rise",
+          "duration": 180,
+          "delay": 0,
+          "amount": 6,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      },
+      "contactRequests": {
+        "enter": {
+          "effect": "rise",
+          "duration": 180,
+          "delay": 0,
+          "amount": 6,
+          "easing": "cubic-bezier(0.2,0,0,1)"
+        }
+      }
+    },
+    "icons": {
+      "send": "M3 4L22 12L3 20L5.8 12Z M6 12H21",
+      "menu": "M3 6H21M3 12H21M3 18H21",
+      "search": "M17.4 10.4A7 7 0 1 1 3.4 10.4A7 7 0 1 1 17.4 10.4M15.7 15.7L21 21",
+      "chat": "M21 11C21 16 17 19 12 19H9L4 21L5 17C3 15 3 13 3 11C3 6 7 3 12 3S21 6 21 11Z"
+    },
+    "interactions": {
+      "navigation": "drawer",
+      "composer": "inline",
+      "messageMeta": "inside",
+      "messageDoubleClick": "reply",
+      "chatHeaderClick": "details",
+      "searchShortcut": "ctrl+k",
+      "showChatSearch": true,
+      "focusOnChat": true,
+      "ripple": true,
+      "desktopControls": true
+    },
+    "motion": {
+      "enabled": true,
+      "duration": 210,
+      "easing": "cubic-bezier(0.2,0,0,1)",
+      "enter": "none",
+      "hover": false,
+      "press": false
+    },
+    "layouts": [
+      {
+        "id": "desktop",
+        "name": "标准双栏",
+        "nodes": {
+          "workspace": {
+            "style": {
+              "grid-template-rows": "minmax(0,1fr) 0"
+            }
+          },
+          "statusbar": {
+            "style": {
+              "display": "none"
+            }
+          },
+          "conversations": {
+            "style": {
+              "width": "clamp(268px,26vw,380px)",
+              "flex-basis": "clamp(268px,26vw,380px)"
+            },
+            "compactStyle": {
+              "width": "min(90vw,330px)",
+              "flex-basis": "auto"
+            }
+          }
+        }
+      }
+    ],
+    "defaultLayout": "desktop",
+    "tracks": {
+      "screen": {
+        "duration": 200,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "frames": [
+          {
+            "x": 14,
+            "y": 0,
+            "scale": 1
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "scale": 1
+          }
+        ]
+      },
+      "drawer": {
+        "duration": 225,
+        "easing": "cubic-bezier(0.2,0,0,1)"
+      },
+      "shade": {
+        "duration": 215,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "frames": [
+          {
+            "opacity": 0
+          },
+          {
+            "opacity": 1
+          }
+        ]
+      },
+      "menuIcon": {
+        "duration": 210,
+        "easing": "cubic-bezier(0.2,0,0,1)"
+      },
+      "menuStroke": {
+        "duration": 210,
+        "easing": "cubic-bezier(0.2,0,0,1)"
+      },
+      "search": {
+        "duration": 210,
+        "easing": "cubic-bezier(0.2,0,0,1)"
+      },
+      "settingsSearch": {
+        "duration": 210,
+        "easing": "cubic-bezier(0.2,0,0,1)"
+      },
+      "switchKnob": {
+        "duration": 210,
+        "easing": "cubic-bezier(0.2,0,0,1)"
+      },
+      "settingsEnter": {
+        "duration": 190,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "frames": [
+          {
+            "x": 18,
+            "y": 0,
+            "scale": 1
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "scale": 1
+          }
+        ]
+      },
+      "settingsLeave": {
+        "duration": 95,
+        "easing": "ease-in",
+        "frames": [
+          {
+            "x": 0
+          },
+          {
+            "x": -10
+          }
+        ]
+      },
+      "navigationIcon": {
+        "duration": 165,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "press": {
+          "scale": 0.82
+        }
+      },
+      "actionIcon": {
+        "duration": 165,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "hover": {
+          "scale": 1.09
+        },
+        "press": {
+          "scale": 0.82
+        }
+      },
+      "toolsIcon": {
+        "duration": 220,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "selected": {
+          "rotate": -25
+        }
+      },
+      "sendIcon": {
+        "duration": 180,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "disabled": {
+          "scale": 0.84,
+          "rotate": 12
+        },
+        "hover": {
+          "x": 2,
+          "y": -1
+        }
+      },
+      "jumpIcon": {
+        "duration": 150,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "hover": {
+          "y": 2
+        }
+      },
+      "avatar": {
+        "duration": 155,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "press": {
+          "scale": 0.9
+        }
+      },
+      "senderAvatar": {
+        "duration": 155,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "press": {
+          "scale": 0.9
+        }
+      },
+      "selectedAvatar": {
+        "duration": 240,
+        "easing": "ease-out",
+        "frames": [
+          {
+            "scale": 0.9
+          },
+          {
+            "scale": 1.035
+          },
+          {
+            "scale": 1
+          }
+        ]
+      },
+      "bubble": {
+        "duration": 160,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "press": {
+          "scale": 0.992
+        },
+        "selected": {
+          "x": 3
+        }
+      },
+      "inputLine": {
+        "duration": 220,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "focus": {
+          "scaleX": 1
+        }
+      },
+      "selection": {
+        "duration": 180,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "frames": [
+          {
+            "x": 0,
+            "y": 12,
+            "scale": 1
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "scale": 1
+          }
+        ]
+      },
+      "checkmark": {
+        "duration": 155,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "frames": [
+          {
+            "x": 0,
+            "y": 0,
+            "scale": 0.6
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "scale": 1
+          }
+        ]
+      },
+      "media": {
+        "duration": 155,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "press": {
+          "scale": 0.98
+        }
+      },
+      "play": {
+        "duration": 160,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "hover": {
+          "scale": 1.09
+        },
+        "press": {
+          "scale": 0.9
+        }
+      },
+      "viewer": {
+        "duration": 200,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "frames": [
+          {
+            "x": 0,
+            "y": 0,
+            "scale": 0.975
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "scale": 1
+          }
+        ]
+      },
+      "viewerBar": {
+        "duration": 195,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "frames": [
+          {
+            "x": 0,
+            "y": 10,
+            "scale": 1
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "scale": 1
+          }
+        ]
+      },
+      "menuRow": {
+        "duration": 140,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "press": {
+          "scale": 0.982
+        },
+        "hover": {
+          "x": 2
+        }
+      },
+      "contact": {
+        "duration": 140,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "press": {
+          "scale": 0.982
+        },
+        "hover": {
+          "x": 2
+        }
+      },
+      "tabs": {
+        "duration": 140,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "press": {
+          "scale": 0.982
+        },
+        "hover": {
+          "x": 2
+        }
+      },
+      "searchRow": {
+        "duration": 140,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "press": {
+          "scale": 0.982
+        },
+        "hover": {
+          "x": 2
+        }
+      },
+      "quote": {
+        "duration": 140,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "press": {
+          "scale": 0.982
+        },
+        "hover": {
+          "x": 2
+        }
+      },
+      "composerMenu": {
+        "duration": 180,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "frames": [
+          {
+            "y": 10,
+            "scale": 0.93,
+            "opacity": 0
+          },
+          {
+            "y": 0,
+            "scale": 1,
+            "opacity": 1
+          }
+        ]
+      },
+      "toolbar": {
+        "duration": 170,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "frames": [
+          {
+            "x": 0,
+            "y": 7,
+            "scale": 1
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "scale": 1
+          }
+        ]
+      },
+      "incoming": {
+        "duration": 205,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "frames": [
+          {
+            "x": -5,
+            "y": 9,
+            "scale": 0.98
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "scale": 1
+          }
+        ]
+      },
+      "outgoing": {
+        "duration": 225,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "frames": [
+          {
+            "x": 6,
+            "y": 14,
+            "scale": 0.97
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "scale": 1
+          }
+        ]
+      },
+      "ripple": {
+        "duration": 330,
+        "easing": "cubic-bezier(0.2,0,0,1)",
+        "frames": [
+          {
+            "scale": 0,
+            "opacity": 0.18
+          },
+          {
+            "scale": 0.68,
+            "opacity": 0.14
+          },
+          {
+            "scale": 1,
+            "opacity": 0
+          }
+        ]
+      }
+    },
+    "telegram": {
+      "sidebar": "#17212B",
+      "header": "#17212B",
+      "composer": "#17212B",
+      "chat": "#0E1621",
+      "incoming": "#182533",
+      "outgoing": "#2B5278",
+      "selected": "#2B5278",
+      "hover": "#202B36",
+      "primary": "#F5F5F5",
+      "secondary": "#708499",
+      "accent": "#5288C1",
+      "link": "#6AB3F3",
+      "unread": "#3E6A99",
+      "muted": "#3A4654",
+      "outMeta": "#7DA8D3",
+      "inMeta": "#6D7F8F",
+      "pill": "rgba(0,0,0,.45)",
+      "name0": "#FC5C51",
+      "name1": "#FA790F",
+      "name2": "#895DD5",
+      "name3": "#0FB297",
+      "name4": "#0FC9D6",
+      "name5": "#3CA5EC",
+      "name6": "#D54FAF"
+    }
+  }
+}

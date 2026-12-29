@@ -1,0 +1,43 @@
+name: Build Yaply Windows x64
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+    branches: [main, master]
+permissions:
+  contents: read
+jobs:
+  installer:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: node --import tsx scripts/validate-ui-file.mts examples/ui-designs/Yaply-TG-1.0.93.yh-ui.json
+      - run: npm run build
+      - run: npm run test:sidecar-port
+      - run: node scripts/fetch-windows-node.mjs
+      - run: node scripts/verify-windows-assets.mjs --runtime-only src-tauri/resources
+      - run: Copy-Item dist src-tauri/resources/dist -Recurse
+      - run: rustup toolchain install stable --profile minimal --target x86_64-pc-windows-msvc
+      - run: rustup default stable
+      - run: npx --no-install tauri build --target x86_64-pc-windows-msvc --bundles nsis
+      - name: Check installer
+        run: if (!(Test-Path src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe)) { throw 'Missing installer' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Yaply-Windows-x64-${{ github.run_number }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
+            examples/ui-designs/Yaply-TG-1.0.93.yh-ui.json

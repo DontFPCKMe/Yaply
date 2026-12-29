@@ -1,0 +1,52 @@
+{
+  "format":"yh-ui-component","version":1,"id":"ink.jade.desktop","name":"墨玉 · Ink Jade","permissions":[],
+  "design":{
+    "name":"墨玉 · Ink Jade","layouts":[],
+    "motion":{"enabled":true,"duration":170,"easing":"ease-out","enter":"rise","hover":true,"press":true},
+    "palette":{"bg":"#edf3ee","card":"#fbfdf9","card2":"#e2eee6","line":"#ccdfd5","rail":"#143e39","fg":"#193632","fg2":"#4a6762","acc":"#086752","acc-soft":"#d3f1e4","on-acc":"#ffffff","link":"#07644d"},
+    "darkPalette":{"bg":"#101e20","card":"#192b2b","card2":"#253d3a","line":"#39534d","rail":"#102c2b","fg":"#e3f6ee","fg2":"#a9c6bd","acc":"#85e6bd","acc-soft":"#265345","on-acc":"#0e302a","link":"#85e6bd"},
+    "surfaces":{
+      "navigation":{"background":"#103732","padding-block":"14px"},
+      "navigationItems":{"color":"#d9fff2","border-radius":"13px"},
+      "sidebar":{"background":"var(--card)"},
+      "conversations":{"border-radius":"12px"},
+      "selectedConversations":{"background":"var(--acc-soft)","color":"var(--fg)"},
+      "chatHeader":{"background":"var(--card)","border-bottom":"1px solid var(--line)"},
+      "incomingBubbles":{"border-radius":"4px 17px 17px 17px","background":"var(--card)","color":"var(--fg)"},
+      "outgoingBubbles":{"border-radius":"17px 4px 17px 17px","background":"var(--acc-soft)","color":"var(--fg)"},
+      "composer":{"border-top":"1px solid var(--line)","background":"var(--card)"},
+      "menus":{"border-radius":"14px","background":"var(--card)"},
+      "profileWindow":{"--yh-profile-width":"840px","--yh-profile-side":"258px","border-radius":"14px"},
+      "profileAvatar":{"border-radius":"50%"},
+      "profileName":{"letter-spacing":"1px"},
+      "profileSide":{"background":"linear-gradient(155deg,var(--acc-soft),var(--bg) 78%)"},
+      "contactCards":{"border-radius":"14px"},
+      "settingsSidebar":{"background":"var(--bg)"},
+      "botNavigation":{"background":"var(--bg)"},
+      "stickerNav":{"background":"var(--bg)"},
+      "callButtons":{"border-radius":"16px"},
+      "ArticleMarkdown":{"line-height":"1.85"},
+      "toasts":{"border-radius":"12px","border-left":"4px solid var(--acc)"}
+    },
+    "states":{"navigationItems":{"selected":{"background":"#b2f5d7","color":"#123932"}},"groupTabButtons":{"selected":{"color":"var(--acc)"}}},
+    "parts":[
+      {"target":"profileBody","minWidth":900,"style":{"grid-template-columns":"minmax(0,1fr) 258px"}},
+      {"target":"profileSide","minWidth":900,"style":{"grid-column":"2","border-right":"0","border-left":"1px solid var(--line)"}},
+      {"target":"profileDetail","minWidth":900,"style":{"grid-column":"1"}},
+      {"target":"groupTabs","minWidth":900,"style":{"grid-column":"1"}},
+      {"target":"profileQuickActions","path":["button"],"direct":true,"motion":{"hover":{"effect":"lift","duration":150,"delay":0,"easing":"ease-out","amount":2},"press":{"effect":"scale","duration":90,"delay":0,"easing":"ease-out","amount":3}}},
+      {"target":"profileQuickActions","path":["button"],"state":"hover","style":{"border-color":"var(--acc)"}},
+      {"target":"groupProfile","path":[".gp-grid","img"],"style":{"border-radius":"12px"}},
+      {"target":"groupToggle","state":"checked","style":{"box-shadow":"0 0 0 3px var(--acc-soft)"}},
+      {"target":"userProfile","path":[".kv"],"state":"even","style":{"background":"var(--bg)"}},
+      {"target":"node:navigation-items","path":["button"],"state":"hover","style":{"color":"#0d3833","background":"#b2f5d7"}},
+      {"target":"workspace","path":[".conversation-item",".cname"],"style":{"font-weight":"650"}},
+      {"target":"workspace","path":[".conversation-item"],"state":"hover","style":{"background":"var(--card2)"}},
+      {"target":"messageRows","path":[".av"],"style":{"border-radius":"12px"}},
+      {"target":"profileWindow","maxWidth":710,"style":{"border-radius":"0"}},
+      {"target":"profileWindow","theme":"dark","style":{"border-color":"#426b60"}},
+      {"target":"stickerContent","path":[".grid"],"style":{"gap":"8px"}},
+      {"target":"settingsBody","path":["input"],"state":"focusVisible","style":{"outline":"2px solid var(--acc)"}}
+    ]
+  }
+}

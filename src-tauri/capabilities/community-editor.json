@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "community-editor",
+  "description": "独立文章编辑器可打开已确认的外部链接",
+  "windows": ["community-editor"],
+  "remote": { "urls": ["http://127.0.0.1:*/*"] },
+  "permissions": ["allow-open-external-url"]
+}
