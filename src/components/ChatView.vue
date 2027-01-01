@@ -442,9 +442,11 @@ function restoreReadingAnchor(anchor: ReturnType<typeof captureReadingAnchor>) {
 // Only animate a new tail. Virtual remounts and history prepends keep their positions.
 watch([flow, cur], async ([rows, current], [before, oldCurrent]) => {
   const design = ctx.uiSystem?.design.value
-  if (!design?.interactions?.desktopControls || !design.motion.enabled || current !== oldCurrent ||
-      chat.state.loadingMsgs || chat.state.locateId || !box.value ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const customTracks = !!(design?.interactions?.desktopControls && design.motion?.enabled && design.tracks)
+  if (design && design.motion?.enabled === false) return
+  if (current !== oldCurrent || chat.state.loadingMsgs || chat.state.locateId || !box.value ||
+      document.documentElement.dataset.economy === 'true' ||
+      (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)) return
   const start = before.length
   if (rows.length <= start || rows.length - start > 8) return
   const last = before[start-1], anchor = rows[start-1]
@@ -455,11 +457,21 @@ watch([flow, cur], async ([rows, current], [before, oldCurrent]) => {
     if (row.t !== 'msg') continue
     const el = historyRows.get(row.msg.id)
     if (!el || !el.animate) continue
-    const track = design.tracks?.[row.msg.right ? 'outgoing' : 'incoming']
-    if (!track?.frames || !track.duration) continue
-    el.animate(track.frames.map(frame => ({ ...frameStyle(frame),
-      transformOrigin: row.msg.right ? 'right bottom' : 'left bottom' })),
-      { duration:track.duration, easing:track.easing })
+    if (customTracks) {
+      const track = design.tracks?.[row.msg.right ? 'outgoing' : 'incoming']
+      if (!track?.frames || !track.duration) continue
+      el.animate(track.frames.map(frame => ({ ...frameStyle(frame),
+        transformOrigin: row.msg.right ? 'right bottom' : 'left bottom' })),
+        { duration:track.duration, easing:track.easing })
+    } else {
+      el.animate(
+        [
+          { opacity: 0.45, transform: 'translateY(4px)' },
+          { opacity: 1, transform: 'translateY(0)' },
+        ],
+        { duration: 150, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+      )
+    }
   }
 }, { flush: 'post' })
 
@@ -591,21 +603,23 @@ watch(() => chat.state.locateId, (mid) => { if (mid) seekLocated(mid) }, { immed
     <button v-if="cur && !props.detached && ctx.group && ctx.uiSystem?.interactions.value?.showChatSearch" class="ghost header-search" title="搜索聊天记录" aria-label="搜索聊天记录" @click="pick('search')"><Icon name="search" :size="21"/></button>
     <button v-if="tg && cur && !props.detached" class="ghost tg-profile" title="资料栏" @click="pick('settings')">▥</button>
     <div class="more-wrap" v-if="cur">
-      <button ref="moreBtn" class="ghost small more-btn" title="更多" @click.stop="toggleMore">⋮</button>
+      <button ref="moreBtn" class="ghost small more-btn" title="更多" aria-label="更多操作" :aria-expanded="moreOpen" @click.stop="toggleMore">⋮</button>
       <Teleport to="body">
-        <div v-if="moreOpen" v-ui-editable="{ id: 'more-menu', label: '聊天更多菜单' }" class="more-menu" :style="morePos" @click.stop>
-          <template v-if="tg && cur.type===2 && ctx.calls?.supported"><button class="more-item" v-for="kind in ['voice','video']" :key="kind" @click="closeMore();ctx.emit('tg-call',kind)">{{kind==='voice'?'语音通话':'视频通话'}}</button></template>
-          <button class="more-item" @click="pick('board')"><Icon name="page" :size="14" /> 看板</button>
-          <button class="more-item" v-if="cur.type === 2" @click="pick('members')"><Icon name="user" :size="14" /> 成员</button>
-          <button class="more-item" @click="pick('search')"><Icon name="search" :size="14" /> 聊天记录</button>
-          <button class="more-item" v-if="cur.type === 2" @click="pick('info')"><Icon name="page" :size="14" /> 群资料</button>
-          <button class="more-item" v-if="cur.type === 2" @click="pick('disk')"><Icon name="folder" :size="14" /> 群文件</button>
-          <button class="more-item" v-if="cur.type === 2" @click="pick('tags')"><Icon name="check" :size="14" /> 群标签</button>
-          <button class="more-item" v-if="cur.type === 2" @click="pick('all')"><Icon name="search" :size="14" /> 全部看板</button>
-          <button class="more-item" @click="pick('chatbg')"><Icon name="palette" :size="14" /> 聊天背景</button>
-          <button v-if="ctx.userbot" class="more-item" @click="closeMore(); ctx.userbot.open(cur)"><Icon name="robot" :size="14" /> 用户 Bot / AI 设置</button>
-          <button class="more-item" @click="pick('settings')"><Icon name="settings" :size="14" /> {{ cur.type === 2 ? '群设置' : '会话设置' }}</button>
-        </div>
+        <Transition name="mac-pop">
+          <div v-if="moreOpen" v-ui-editable="{ id: 'more-menu', label: '聊天更多菜单' }" class="more-menu" :style="morePos" @click.stop>
+            <template v-if="tg && cur.type===2 && ctx.calls?.supported"><button class="more-item" v-for="kind in ['voice','video']" :key="kind" @click="closeMore();ctx.emit('tg-call',kind)">{{kind==='voice'?'语音通话':'视频通话'}}</button></template>
+            <button class="more-item" @click="pick('board')"><Icon name="page" :size="14" /> 看板</button>
+            <button class="more-item" v-if="cur.type === 2" @click="pick('members')"><Icon name="user" :size="14" /> 成员</button>
+            <button class="more-item" @click="pick('search')"><Icon name="search" :size="14" /> 聊天记录</button>
+            <button class="more-item" v-if="cur.type === 2" @click="pick('info')"><Icon name="page" :size="14" /> 群资料</button>
+            <button class="more-item" v-if="cur.type === 2" @click="pick('disk')"><Icon name="folder" :size="14" /> 群文件</button>
+            <button class="more-item" v-if="cur.type === 2" @click="pick('tags')"><Icon name="check" :size="14" /> 群标签</button>
+            <button class="more-item" v-if="cur.type === 2" @click="pick('all')"><Icon name="search" :size="14" /> 全部看板</button>
+            <button class="more-item" @click="pick('chatbg')"><Icon name="palette" :size="14" /> 聊天背景</button>
+            <button v-if="ctx.userbot" class="more-item" @click="closeMore(); ctx.userbot.open(cur)"><Icon name="robot" :size="14" /> 用户 Bot / AI 设置</button>
+            <button class="more-item" @click="pick('settings')"><Icon name="settings" :size="14" /> {{ cur.type === 2 ? '群设置' : '会话设置' }}</button>
+          </div>
+        </Transition>
       </Teleport>
     </div>
   </template></UiNode>
@@ -653,9 +667,11 @@ watch(() => chat.state.locateId, (mid) => { if (mid) seekLocated(mid) }, { immed
           <span v-if="mention.count > 1 && !chat.state.findingMention" class="mention-count" aria-hidden="true">{{ mention.count }}</span>
         </button>
       </Transition>
-      <button v-if="showJump" class="jump-latest" title="回到最新" aria-label="回到最新" @click="chat.state.jumpedAway ? backLatest() : toBottom()">
-        <Icon name="down" :size="16" /><b v-if="tg && pendingCount">{{pendingCount}}</b>
-      </button>
+      <Transition name="jump-mention">
+        <button v-if="showJump" class="jump-latest" title="回到最新" aria-label="回到最新" @click="chat.state.jumpedAway ? backLatest() : toBottom()">
+          <Icon name="down" :size="16" /><b v-if="tg && pendingCount">{{pendingCount}}</b>
+        </button>
+      </Transition>
     </div>
   </UiNode>
 
@@ -675,13 +691,13 @@ watch(() => chat.state.locateId, (mid) => { if (mid) seekLocated(mid) }, { immed
 </template>
 
 <style scoped>
-.locate-status { padding:8px 16px; font-size:12px; color:var(--fg); background:var(--card); border-bottom:1px solid var(--line); animation:locate-in .18s ease-out; }
-@keyframes locate-in { from { opacity:0; } to { opacity:1; } }
-.head-main.actionable,.header-search{cursor:pointer;transition:color .15s,opacity .15s}.head-main.actionable:hover,.header-search:hover{color:var(--acc)}.head-main.actionable:active{opacity:.72}
+.locate-status { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 14px; font-size:12px; color:var(--fg); background:var(--card2); border-bottom:1px solid var(--line); animation:locate-in 150ms cubic-bezier(.16,1,.3,1); }
+@keyframes locate-in { from { opacity:0; transform:translateY(-3px); } to { opacity:1; transform:none; } }
+.head-main.actionable,.header-search{cursor:pointer;transition:color .14s,opacity .14s}.head-main.actionable:hover,.header-search:hover{color:var(--acc)}.head-main.actionable:active{opacity:.76}
 .head-main { flex: 1; min-width: 0; }
 .head-main .t { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: nowrap; }
 .head-main .t .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-.head-main .t .s { flex: 0 0 auto; white-space: nowrap; }
+.head-main .t .s { flex: 0 0 auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .head-side { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--fg2); }
 .chat-wallpaper{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background-image:var(--wallpaper,none);background-size:cover;background-position:center;filter:blur(var(--wallpaper-blur,0px));opacity:.9}
 .message-viewport > .messages{position:relative;z-index:1;background:transparent}
@@ -690,38 +706,48 @@ watch(() => chat.state.locateId, (mid) => { if (mid) seekLocated(mid) }, { immed
 .messages.locating-history { overflow-anchor:none; }
 .history-row { display: flex; flex-direction: column; flex: 0 0 auto; min-width: 0; }
 .load-more { position: absolute; inset: 8px 0 auto; display: flex; justify-content: center; pointer-events: none; }
-.chat-jumps { position: absolute; inset: auto 18px 12px auto; z-index: 5; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
+.chat-jumps { position: absolute; inset: auto 16px 12px auto; z-index: 5; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
 .chat-jumps > button { pointer-events: auto; }
 .chat-jumps .jump-latest { position: static; margin: 0; }
-.jump-mention { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); color: var(--acc); font-size: 13px; font-weight: 600; box-shadow: 0 4px 16px #0003; transition: background .18s, border-color .18s, transform .18s; }
-.jump-mention:hover:not(:disabled) { background: var(--acc-soft); border-color: var(--acc); transform: translateY(-2px); }
-.jump-mention:active:not(:disabled) { transform: scale(.96); }
+.jump-mention { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--popover-bg, var(--card)); backdrop-filter: saturate(180%) blur(18px); color: var(--acc); font-size: 12.5px; font-weight: 550; box-shadow: var(--shadow-sm, 0 2px 8px rgba(0,0,0,.08)); transition: background-color 140ms cubic-bezier(.16,1,.3,1), border-color 140ms, transform 140ms cubic-bezier(.16,1,.3,1); }
+.jump-mention:hover:not(:disabled) { background: var(--card); border-color: var(--acc); transform: translateY(-1px); }
+.jump-mention:active:not(:disabled) { transform: scale(.97); }
 .jump-mention:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
-.mention-count { border-radius: 10px; padding: 1px 6px; background: var(--acc-soft); color: var(--fg); }
-.jump-mention-enter-active, .jump-mention-leave-active { transition: opacity .18s, transform .18s; }
-.jump-mention-enter-from, .jump-mention-leave-to { opacity: 0; transform: translateY(6px); }
+.mention-count { border-radius: 6px; padding: 1px 5px; background: var(--acc-soft); color: var(--acc); font-size: 11px; font-variant-numeric: tabular-nums; }
+.jump-mention-enter-active, .jump-mention-leave-active { transition: opacity 150ms cubic-bezier(.16,1,.3,1), transform 150ms cubic-bezier(.16,1,.3,1); }
+.jump-mention-enter-from, .jump-mention-leave-to { opacity: 0; transform: translateY(5px) scale(.96); }
 @media (prefers-reduced-motion: reduce) {
-  .jump-mention, .jump-mention-enter-active, .jump-mention-leave-active { transition: none; }
+  .jump-mention, .jump-mention-enter-active, .jump-mention-leave-active, .locate-status { transition: none; animation: none; }
 }
 .more-wrap { position: relative; }
 .more-btn {
-  font-size: 17px; line-height: 1; padding: 0; width: 30px; height: 30px;
+  font-size: 16px; line-height: 1; padding: 0; width: 28px; height: 28px;
   display: inline-flex; align-items: center; justify-content: center;
-  flex: 0 0 30px; border-radius: 8px;
+  flex: 0 0 28px; border-radius: 7px; border-color: transparent; background: transparent;
 }
+.more-btn:hover { background: var(--card2); border-color: transparent; }
 .more-menu {
   /* Teleport 到 body：fixed 定位 + z 78（高于 dock 抽屉 75，低于对话框 80+） */
-  position: fixed; z-index: 78; min-width: 170px;
-  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-  box-shadow: var(--shadow); padding: 5px;
+  position: fixed; z-index: 78; min-width: 176px;
+  background: var(--popover-bg, var(--card));
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: var(--shadow-pop, var(--shadow)); padding: 4px;
   max-height: calc(100vh - 16px); overflow-y: auto;
+}
+:global(:root[data-economy='true']) .more-menu {
+  background: var(--card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 .more-item {
   display: flex; align-items: center; gap: 8px; width: 100%; text-align: left;
-  background: transparent; color: var(--fg); font-weight: 400; font-size: 13px;
-  padding: 7px 10px; border-radius: 7px;
+  background: transparent; color: var(--fg); font-weight: 450; font-size: 13px;
+  padding: 6px 10px; border: 0; border-radius: 6px;
+  transition: background-color 100ms ease, color 100ms ease;
 }
-.more-item:hover { background: var(--card2); }
+.more-item:hover, .more-item:focus-visible { background: var(--acc); color: var(--on-acc, #fff); outline: none; }
 .chat-header button { font-size: 12px; }
 /* 多选态下不要因为点击消息而关掉菜单 */
 .messages { position: relative; }

@@ -281,27 +281,31 @@ async function dlgOk() {
         <button class="plus-btn" title="新建会话" aria-label="创建群聊 / 添加联系人" :aria-expanded="plusOpen" @click.stop="plusOpen = !plusOpen" @keydown.esc="offPlus">
           <Icon name="plus" :size="16" />
         </button>
-        <div v-if="plusOpen" class="plus-menu" @click.stop @keydown.esc="offPlus">
-          <button class="pm-item" @click="plusPick('group')"><Icon name="contacts" :size="15" /> 创建群聊</button>
-          <button v-for="(action, key) in addActions" :key="key" class="pm-item" @click="plusPick(key)"><Icon :name="action.icon" :size="15" /> {{ action.label }}</button>
-        </div>
+        <Transition name="mac-pop">
+          <div v-if="plusOpen" class="plus-menu" @click.stop @keydown.esc="offPlus">
+            <button class="pm-item" @click="plusPick('group')"><Icon name="contacts" :size="15" /> 创建群聊</button>
+            <button v-for="(action, key) in addActions" :key="key" class="pm-item" @click="plusPick(key)"><Icon :name="action.icon" :size="15" /> {{ action.label }}</button>
+          </div>
+        </Transition>
       </div>
     </div>
 
-    <div v-if="dlg.kind"  class="dlg-mask" @click.self="closeDlg" @keydown.esc="closeDlg">
-      <div class="dlg-box" role="dialog" aria-modal="true" :aria-label="addAction?.label || '创建群聊'">
-        <div class="dlg-title">{{ addAction?.label || '创建群聊' }}</div>
-        <CreateGroupForm v-if="dlg.kind === 'group'" @created="closeDlg" @cancel="closeDlg" />
-        <form v-else-if="addAction" @submit.prevent="dlgOk">
-          <input v-model="dlg.fid" class="dlg-input" :placeholder="addAction.idLabel" :aria-label="addAction.idLabel" inputmode="numeric" maxlength="32" :disabled="dlg.busy" autofocus />
-          <textarea v-model="dlg.msg" class="dlg-input" placeholder="验证消息（可选）" aria-label="验证消息" rows="2" :disabled="dlg.busy"></textarea>
-          <div class="dlg-foot">
-            <button type="button" class="ghost tiny" :disabled="dlg.busy" @click="closeDlg">取消</button>
-            <button type="submit" class="primary tiny" :disabled="dlg.busy">{{ dlg.busy ? '提交中…' : '确定' }}</button>
-          </div>
-        </form>
+    <Transition name="mac-modal">
+      <div v-if="dlg.kind" class="dlg-mask" @click.self="closeDlg" @keydown.esc="closeDlg">
+        <div class="dlg-box" role="dialog" aria-modal="true" :aria-label="addAction?.label || '创建群聊'">
+          <div class="dlg-title">{{ addAction?.label || '创建群聊' }}</div>
+          <CreateGroupForm v-if="dlg.kind === 'group'" @created="closeDlg" @cancel="closeDlg" />
+          <form v-else-if="addAction" @submit.prevent="dlgOk">
+            <input v-model="dlg.fid" class="dlg-input" :placeholder="addAction.idLabel" :aria-label="addAction.idLabel" inputmode="numeric" maxlength="32" :disabled="dlg.busy" autofocus />
+            <textarea v-model="dlg.msg" class="dlg-input" placeholder="验证消息（可选）" aria-label="验证消息" rows="2" :disabled="dlg.busy"></textarea>
+            <div class="dlg-foot">
+              <button type="button" class="ghost tiny" :disabled="dlg.busy" @click="closeDlg">取消</button>
+              <button type="submit" class="primary tiny" :disabled="dlg.busy">{{ dlg.busy ? '提交中…' : '确定' }}</button>
+            </div>
+          </form>
+        </div>
       </div>
-    </div>
+    </Transition>
 
     <!-- 插槽：chat-sidebar-top -->
     <component v-for="(sl, i) in ctx.chat?.slotsOf?.('chat-sidebar-top') || []" :key="'st' + i"
@@ -311,16 +315,18 @@ async function dlgOk() {
       <button v-if="openNavigation && ctx.uiSystem?.interactions.value?.navigation === 'drawer'" class="ghost sidebar-menu"  :class="{ returning: searchBack }" :title="searchBack ? '退出搜索' : '打开导航'" :aria-label="searchBack ? '退出搜索' : '打开导航'" @pointerdown.prevent @click="searchBack ? leaveSearch() : openNavigation()">
         <svg v-if="ctx.uiSystem?.interactions.value?.desktopControls" class="menu-lines" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <path d="M3 6H21"/><path d="M3 12H21"/><path d="M3 18H21"/>
-        </svg><Icon v-else name="menu" :size="23"/></button>
+        </svg><Icon v-else name="menu" :size="20"/></button>
       <input v-ui-editable="{ id: 'conversation-search-input', label: '搜索会话' }" v-model="chat.state.keyword" ref="searchBox" @focus="searchFocused = true" @blur="searchFocused = false" @keydown.esc="ctx.uiSystem?.interactions.value?.desktopControls && !$event.isComposing && leaveSearch()" placeholder="搜索会话…" @keyup.enter="globalSearch" />
       <!-- 全局搜索结果（/v1/search/home-search：人/群/机器人混合） -->
-      <div v-if="gsResults.length" class="gs-pop">
-        <button v-for="r in gsResults" :key="r.id + r.type" class="gs-item" @click="gsPick(r)">
-          <img :src="r.avatar ? resUrl(r.avatar) : fallbackAvatar(r.name)" alt="" />
-          <span>{{ r.name }}</span>
-          <em class="dim small">{{ GS_TYPE[r.type] || '' }}</em>
-        </button>
-      </div>
+      <Transition name="mac-pop">
+        <div v-if="gsResults.length" class="gs-pop">
+          <button v-for="r in gsResults" :key="r.id + r.type" class="gs-item" @click="gsPick(r)">
+            <img :src="r.avatar ? resUrl(r.avatar) : fallbackAvatar(r.name)" alt="" />
+            <span>{{ r.name }}</span>
+            <em class="dim small">{{ GS_TYPE[r.type] || '' }}</em>
+          </button>
+        </div>
+      </Transition>
     </div>
 
     <div v-if="chat.groups.pinMode === 'tabs' && !searching" class="pin-tabs" role="tablist" aria-label="置顶会话">
@@ -380,53 +386,55 @@ async function dlgOk() {
 
     <!-- 右键菜单：置顶 / 免打扰 / 移动到分组 / 删除（建分组在侧栏「＋」里） -->
     <Teleport to="body">
-      <div v-if="menu.open" v-ui-editable="{ id: 'conversation-context-menu', label: '会话右键菜单' }" class="ctx-menu" :style="{ left: menu.x + 'px', top: menu.y + 'px' }" @click.stop>
-        <button v-if="nativeWindows" class="rm-item" @click="openChatWindow(ctx, menu.conv); closeMenu()"><Icon name="expand" :size="14" />在独立窗口打开</button>
-        <button class="rm-item" @click="togglePin">
-          <Icon name="pinUp" :size="14" /> {{ chat.isPinned(menu.conv?.id) ? '取消置顶' : '置顶' }}
-        </button>
-        <button class="rm-item" @click="toggleMute">
-          <Icon :name="chat.isMuted(menu.conv?.id) ? 'bellOn' : 'bellOff'" :size="14" />
-          {{ chat.isMuted(menu.conv?.id) ? '取消免打扰' : '免打扰' }}
-        </button>
-        <button class="rm-item" @click="copyId"><Icon name="copy" :size="14" /> 复制群号/ID</button>
-        <button class="rm-item" @click="markUnread"><Icon name="chat" :size="14" /> 标记未读</button>
-        <div class="rm-sep"></div>
-        <button class="rm-item danger" @click="delConv"><Icon name="trash" :size="14" /> 删除会话</button>
-      </div>
+      <Transition name="mac-pop">
+        <div v-if="menu.open" v-ui-editable="{ id: 'conversation-context-menu', label: '会话右键菜单' }" class="ctx-menu" :style="{ left: menu.x + 'px', top: menu.y + 'px' }" @click.stop>
+          <button v-if="nativeWindows" class="rm-item" @click="openChatWindow(ctx, menu.conv); closeMenu()"><Icon name="expand" :size="14" />在独立窗口打开</button>
+          <button class="rm-item" @click="togglePin">
+            <Icon name="pinUp" :size="14" /> {{ chat.isPinned(menu.conv?.id) ? '取消置顶' : '置顶' }}
+          </button>
+          <button class="rm-item" @click="toggleMute">
+            <Icon :name="chat.isMuted(menu.conv?.id) ? 'bellOn' : 'bellOff'" :size="14" />
+            {{ chat.isMuted(menu.conv?.id) ? '取消免打扰' : '免打扰' }}
+          </button>
+          <button class="rm-item" @click="copyId"><Icon name="copy" :size="14" /> 复制群号/ID</button>
+          <button class="rm-item" @click="markUnread"><Icon name="chat" :size="14" /> 标记未读</button>
+          <div class="rm-sep"></div>
+          <button class="rm-item danger" @click="delConv"><Icon name="trash" :size="14" /> 删除会话</button>
+        </div>
+      </Transition>
     </Teleport>
   </div>
 </template>
 
 <style scoped>
-.conversation-detach-drop { position:absolute; z-index:5; inset:auto 8px 8px; display:flex; align-items:center; justify-content:center; gap:6px; min-height:42px; padding:4px 6px; border:1px dashed var(--link,var(--acc)); border-radius:10px; background:var(--card); color:var(--fg); font-size:12px; pointer-events:none; }
-.conversation-detach-drop.over { background:var(--acc-soft); }
-.detach-drop-enter-active,.detach-drop-leave-active { transition:opacity 140ms,transform 140ms cubic-bezier(.23,1,.32,1); }
+.conversation-detach-drop { position:absolute; z-index:5; inset:auto 8px 8px; display:flex; align-items:center; justify-content:center; gap:6px; min-height:40px; padding:4px 8px; border:1px dashed var(--acc); border-radius:9px; background:var(--popover-bg, var(--card)); backdrop-filter:saturate(180%) blur(18px); color:var(--fg); font-size:12px; pointer-events:none; }
+.conversation-detach-drop.over { background:var(--acc-soft); border-style:solid; }
+.detach-drop-enter-active,.detach-drop-leave-active { transition:opacity 140ms,transform 140ms cubic-bezier(.16,1,.3,1); }
 .detach-drop-enter-from,.detach-drop-leave-to { opacity:0; transform:translateY(4px); }
 @media(prefers-reduced-motion:reduce) { .detach-drop-enter-active,.detach-drop-leave-active { transition:none; } }
-.convs > .pinned-section { display: block; padding: 0; margin: 0; border-radius: 0; background: transparent; }
-.pinned-toggle { width: 100%; display: flex; align-items: center; gap: 9px; padding: 10px 16px; background: var(--card); color: var(--fg2); text-align: left; font-size: 12px; border-radius: 0; }
+.convs > .pinned-section { display: block; padding: 0; margin: 0 0 2px; border-radius: 0; background: transparent; }
+.pinned-toggle { width: calc(100% - 8px); margin: 2px 4px; display: flex; align-items: center; gap: 7px; padding: 6px 10px; background: transparent; border: 0; color: var(--fg2); text-align: left; font-size: 11.5px; font-weight: 500; border-radius: 7px; transition: background-color 140ms cubic-bezier(.16, 1, .3, 1), color 140ms; }
 .pinned-toggle:hover { background: var(--card2); color: var(--fg); }
-.pinned-toggle :deep(svg) { transition: transform 200ms cubic-bezier(.23, 1, .32, 1); }
-.pinned-toggle :deep(svg.folded) { transform: rotate(-180deg); }
-.pinned-unread { margin-left: auto; font-size: 11px; color: var(--fg); }
-.pinned-fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 200ms cubic-bezier(.23, 1, .32, 1); }
+.pinned-toggle :deep(svg) { transition: transform 180ms cubic-bezier(.16, 1, .3, 1); }
+.pinned-toggle :deep(svg.folded) { transform: rotate(-90deg); }
+.pinned-unread { margin-left: auto; font-size: 11px; color: var(--acc); font-weight: 550; }
+.pinned-fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 180ms cubic-bezier(.16, 1, .3, 1); }
 .pinned-fold.folded { grid-template-rows: 0fr; }
-.pinned-fold > ul { min-height: 0; overflow: hidden; list-style: none; margin: 0; padding: 0; opacity: 1; transform: translateY(0); transition: opacity 160ms ease-out, transform 200ms cubic-bezier(.23, 1, .32, 1); }
-.pinned-fold.folded > ul { opacity: 0; transform: translateY(-8px); }
+.pinned-fold > ul { min-height: 0; overflow: hidden; list-style: none; margin: 0; padding: 0; opacity: 1; transform: translateY(0); transition: opacity 150ms ease-out, transform 180ms cubic-bezier(.16, 1, .3, 1); }
+.pinned-fold.folded > ul { opacity: 0; transform: translateY(-6px); }
 @media (prefers-reduced-motion: reduce) {
-  .pinned-fold, .pinned-toggle :deep(svg) { transition: none; }
+  .pinned-fold, .pinned-toggle, .pinned-toggle :deep(svg) { transition: none; }
   .pinned-fold > ul { transition: opacity 80ms linear; transform: none !important; }
 }
-.pin-tabs { display: flex; gap: 4px; padding: 4px 10px 8px; }
-.pin-tabs button { flex: 1; padding: 6px 4px; font-size: 12px; color: var(--fg2); background: transparent; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; }
-.pin-tabs button:hover { color: var(--fg); background: var(--card2); }
-.pin-tabs button.on { color: var(--fg); border-bottom-color: var(--acc); }
-.pin-tabs em { font-style: normal; font-size: 11px; margin-left: 3px; }
+.pin-tabs { display: flex; gap: 2px; margin: 2px 10px 6px; padding: 2px; background: var(--card2); border: 1px solid var(--line); border-radius: 8px; }
+.pin-tabs button { flex: 1; padding: 4px 6px; font-size: 12px; font-weight: 500; color: var(--fg2); background: transparent; border: 0; border-radius: 6px; transition: background-color 140ms cubic-bezier(.16, 1, .3, 1), color 140ms, box-shadow 140ms; }
+.pin-tabs button:hover:not(.on) { color: var(--fg); }
+.pin-tabs button.on { color: var(--fg); background: var(--card); box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 0 0 .5px rgba(0, 0, 0, .04); }
+.pin-tabs em { font-style: normal; font-size: 11px; margin-left: 3px; font-variant-numeric: tabular-nums; opacity: .8; }
 </style>
 
 <style scoped>
-.search.has-drawer{display:flex;align-items:center;gap:10px}.search.has-drawer input{flex:1;min-width:0}
-.sidebar-menu{display:grid;place-items:center;flex:none;border:0;width:36px;height:36px;border-radius:50%;padding:0;color:var(--fg2);transition:background .16s,transform .14s}
-.sidebar-menu:hover{background:var(--card2)}.sidebar-menu:active{transform:scale(.93)}
+.search.has-drawer{display:flex;align-items:center;gap:8px}.search.has-drawer input{flex:1;min-width:0}
+.sidebar-menu{display:grid;place-items:center;flex:none;border:0;width:32px;height:32px;border-radius:7px;padding:0;color:var(--fg2);background:transparent;transition:background-color .14s cubic-bezier(.16,1,.3,1),color .14s,transform .12s}
+.sidebar-menu:hover{background:var(--card2);color:var(--fg)}.sidebar-menu:active{transform:scale(.95)}
 </style>

@@ -29,20 +29,28 @@ export function readableColor(color: string, backgrounds: string[], minimum = 4.
 
 export function themePalette(preset: any, mode: 'dark' | 'light', customAccent = '') {
   const dark = mode === 'dark'
-  const base = dark
-    ? { bg: '#141218', rail: '#1d1b20', card: '#211f26', card2: '#2c2933', fg: '#f0edf7', fg2: '#c2bdca', line: '#56515f' }
-    : { bg: '#f5f3f9', rail: '#ffffff', card: '#ffffff', card2: '#eeebf3', fg: '#211d29', fg2: '#575160', line: '#bab4c4' }
+  const isMac = preset?.id === 'macos'
+  const base = isMac
+    ? (dark
+      ? { bg: '#1e1e20', rail: '#252528', card: '#2c2c30', card2: '#36363b', fg: '#f5f5f7', fg2: '#a8a8b0', line: '#3d3d44' }
+      : { bg: '#f5f5f7', rail: '#ececef', card: '#ffffff', card2: '#f0f0f4', fg: '#1d1d1f', fg2: '#636369', line: '#dcdce2' })
+    : (dark
+      ? { bg: '#141218', rail: '#1d1b20', card: '#211f26', card2: '#2c2933', fg: '#f0edf7', fg2: '#c2bdca', line: '#56515f' }
+      : { bg: '#f5f3f9', rail: '#ffffff', card: '#ffffff', card2: '#eeebf3', fg: '#211d29', fg2: '#575160', line: '#bab4c4' })
   const matching = preset.mode === mode
   const values = { ...base }
   // 切换模式时移除不匹配预设的深色/浅色背景，避免两套插件各改一半。
-  for (const name of ['bg', 'rail', 'card', 'fg', 'fg2']) {
-    if (matching && isHexColor(preset[name])) values[name] = preset[name]
+  if (!isMac) {
+    for (const name of ['bg', 'rail', 'card', 'fg', 'fg2']) {
+      if (matching && isHexColor(preset[name])) values[name] = preset[name]
+    }
+    if (matching && isHexColor(preset.border)) values.line = preset.border
   }
-  if (matching && isHexColor(preset.border)) values.line = preset.border
   const surfaces = [values.bg, values.rail, values.card, values.card2]
   values.fg = readableColor(values.fg, surfaces, 7)
   values.fg2 = readableColor(values.fg2, surfaces)
   const selectedAccent = isHexColor(customAccent) ? customAccent
+    : isMac ? (dark ? '#0a68da' : '#0066d6')
     : preset.id === 'kobe' ? (dark ? '#d0bcff' : '#6750a4') : preset.accent
   const accent = isHexColor(selectedAccent) ? selectedAccent : (dark ? '#d0bcff' : '#6750a4')
   return { ...values, accent, onAccent: contrastText(accent), link: readableColor(accent, surfaces), matching }

@@ -32,3 +32,5 @@ src-tauri/resources/server-bundle.mjs
 *.p12
 *.key
 *.tsbuildinfo
+.playwright-cli/
+yaply-macos-flat-src.zip

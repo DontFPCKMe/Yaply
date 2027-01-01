@@ -264,9 +264,17 @@ export const wsPlugin = {
         if(auth.state.status!=='ready' || state.status==='connecting' || (socket?.readyState===WebSocket.OPEN && Date.now()-state.lastAt<2*hbMs))return
         close();retry=0;void connect()
       }
-      window.addEventListener('online',recover)
-      window.addEventListener('focus',recover)
-      return () => {window.removeEventListener('online',recover);window.removeEventListener('focus',recover);stop();close()}
+      if (typeof window !== 'undefined') {
+        window.addEventListener('online',recover)
+        window.addEventListener('focus',recover)
+      }
+      return () => {
+        if (typeof window !== 'undefined') {
+          window.removeEventListener('online',recover)
+          window.removeEventListener('focus',recover)
+        }
+        stop();close()
+      }
     })
 
     const ws = {

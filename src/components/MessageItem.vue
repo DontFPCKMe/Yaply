@@ -267,34 +267,37 @@ async function onA2uiAction(action: A2uiAction) {
 .meta .who { cursor: pointer; }
 .meta .who:hover { color: var(--acc); text-decoration: underline; }
 .sender-role {
-  display: inline-flex; align-items: center; gap: 4px; max-width: 100%;
-  border-radius: 6px; padding: 2px 6px; font-size: 11px; font-weight: 600; line-height: 1.3;
+  display: inline-flex; align-items: center; gap: 3.5px; max-width: 100%;
+  border-radius: 5px; padding: 1.5px 6px; font-size: 11px; font-weight: 550; line-height: 1.35;
+  border: 1px solid transparent;
 }
 .sender-role svg { flex: none; }
-.sender-role.owner { background: #ffe7ad; color: #674300; }
-.sender-role.admin { background: #d5eeff; color: #164c76; }
-:global(:root[data-theme='dark']) .sender-role.owner { background: #49361c; color: #ffda8a; }
-:global(:root[data-theme='dark']) .sender-role.admin { background: #203e58; color: #a5d8ff; }
-/* 撤回：整行居中灰色胶囊（QQ 式），隐藏头像/昵称/时间 */
-.system-tip {width:fit-content;max-width:90%;margin-inline:auto;text-align:center;overflow-wrap:anywhere;white-space:normal;box-sizing:border-box;border-radius:15px}
+.sender-role.owner { background: #fef0c7; color: #7a4b00; border-color: rgba(180, 118, 0, .16); }
+.sender-role.admin { background: #e0f0ff; color: #0b4f8a; border-color: rgba(10, 104, 218, .16); }
+:global(:root[data-theme='dark']) .sender-role.owner { background: #3f311b; color: #ffd984; border-color: rgba(255, 217, 132, .16); }
+:global(:root[data-theme='dark']) .sender-role.admin { background: #1d354d; color: #9cd2ff; border-color: rgba(156, 210, 255, .16); }
+/* 撤回与系统提示：扁平紧凑标签，隐藏头像/昵称/时间 */
+.system-tip {width:fit-content;max-width:90%;margin-inline:auto;text-align:center;overflow-wrap:anywhere;white-space:normal;box-sizing:border-box;border-radius:7px}
 .message-row.recalled { width: 100%; max-width: 100%; box-sizing: border-box; justify-content: center; align-self: stretch; margin-inline: 0; }
 .row.recalled .av, .row.recalled .pick { display: none; }
 .row.recalled .msg-wrap { display: contents; }
 .row.recalled .meta { display: none; }
 .recall-capsule {
-  font-size: 12px; color: var(--fg2); background: var(--card2);
-  border-radius: 999px; padding: 3px 12px; margin: 2px 0;
+  font-size: 11.5px; color: var(--fg2); background: var(--card2); border: 1px solid var(--line);
+  border-radius: 7px; padding: 2.5px 10px; margin: 2px 0;
   min-width: 0; max-width: 100%; box-sizing: border-box; text-align: center; white-space: normal; overflow-wrap: anywhere;
 }
 
 .row.selecting { cursor: pointer; }
-.row.picked .bubble { outline: 2px solid var(--acc); outline-offset: 1px; }
+.row.picked .bubble { outline: 1.5px solid var(--acc); outline-offset: 1px; }
 .pick {
-  align-self: center; width: 20px; height: 20px; flex: 0 0 20px; border-radius: 6px;
+  align-self: center; width: 18px; height: 18px; flex: 0 0 18px; border-radius: 5px;
   border: 1.5px solid var(--line2); display: grid; place-items: center;
-  font-size: 13px; color: #fff; background: var(--card);
+  font-size: 12px; font-weight: 600; color: var(--on-acc, #fff); background: var(--card);
+  transition: background-color 140ms cubic-bezier(.16, 1, .3, 1), border-color 140ms, transform 120ms;
 }
 .pick.on { background: var(--acc); border-color: var(--acc); }
+.row.selecting:active .pick { transform: scale(.94); }
 .row.right .pick { order: -1; }
 
 .more {

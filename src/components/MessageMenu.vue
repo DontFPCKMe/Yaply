@@ -67,23 +67,32 @@ onMounted(async () => { await nextTick(); place() })
 <style scoped>
 .mm-mask { position: fixed; inset: 0; z-index: 118; }
 .mm {
-  position: fixed; z-index: 119; min-width: 158px; max-height:calc(100vh - 18px);overflow-y:auto;box-sizing:border-box;
-  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-  box-shadow: var(--shadow); padding: 5px; animation: mm-in .12s ease-out;
+  position: fixed; z-index: 119; min-width: 164px; max-height: calc(100vh - 18px); overflow-y: auto; box-sizing: border-box;
+  background: var(--popover-bg, var(--card));
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: var(--shadow-pop, var(--shadow)); padding: 4px;
+  animation: mm-in 140ms cubic-bezier(.16, 1, .3, 1);
 }
-@keyframes mm-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+:global(:root[data-economy='true']) .mm {
+  background: var(--card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+@keyframes mm-in { from { opacity: 0; transform: scale(.97) translateY(-3px); } to { opacity: 1; transform: none; } }
 .mm-item {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  width: 100%; background: transparent; color: var(--fg); font-weight: 400;
-  padding: 7px 12px; border-radius: 7px; text-align: left; font-size: 13.5px;
+  width: 100%; background: transparent; color: var(--fg); font-weight: 450;
+  padding: 6px 10px; border: 0; border-radius: 6px; text-align: left; font-size: 13px;
+  box-shadow: none; cursor: pointer; transition: background-color 100ms ease, color 100ms ease;
 }
-.mm-item:hover { background: var(--card2); }
-.mm-item.danger { color: var(--err); }
-.mm-item.danger:hover { background: color-mix(in srgb, var(--err) 14%, transparent); }
-.mm-flag { font-size: 10px; opacity: .6; }
-.mm-item{transition:background .16s,transform .16s;cursor:pointer}
-.mm-item:active{transform:scale(.96)}
-.mm-label{transition:transform .16s}
-.mm-item:hover .mm-label{transform:translateX(3px)}
-@media(prefers-reduced-motion:reduce){.mm,.mm-item,.mm-label{transition:none;animation:none}}
+.mm-item:hover, .mm-item:focus-visible { background: var(--acc); color: var(--on-acc, #fff); outline: none; }
+.mm-item.dim { color: var(--fg2); cursor: default; }
+.mm-item.dim:hover { background: transparent; color: var(--fg2); }
+.mm-item.danger { color: var(--err); margin-top: 3px; }
+.mm-item.danger:hover, .mm-item.danger:focus-visible { background: var(--err); color: #fff; }
+.mm-flag { font-size: 10.5px; opacity: .72; }
+.mm-item:hover .mm-flag, .mm-item:focus-visible .mm-flag { opacity: .9; }
+@media (prefers-reduced-motion: reduce) { .mm, .mm-item { transition: none; animation: none; } }
 </style>

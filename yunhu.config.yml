@@ -6,7 +6,7 @@ app:
 plugins:
   config: {}
   theme:
-    preset: kobe
+    preset: macos
     accent: ''
     wallpaper: ''
     radius: 10

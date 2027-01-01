@@ -27,20 +27,50 @@ const ui = ctx.ui
 </template>
 
 <style scoped>
-.toasts { width: min(360px, calc(100vw - 32px)); pointer-events: none; }
-.toast { display: flex; align-items: flex-start; gap: 8px; min-width: 0; max-width: 100%; pointer-events: auto; }
-.toast-avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex: 0 0 38px; }
-.toast-action { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 0;
-  background: none; color: inherit; text-align: left; font-weight: 400; border: 0; }
+.toasts { width: min(356px, calc(100vw - 32px)); pointer-events: none; }
+.toast { display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; pointer-events: auto; }
+.toast:has(.toast-avatar)::before { display: none; }
+.toast-avatar { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; flex: 0 0 34px; border: 1px solid var(--line); }
+.toast-action {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  text-align: left;
+  font-weight: 400;
+  border: 0;
+}
 .toast-action:hover { background: none; filter: none; }
+.toast-action strong { font-size: 13px; font-weight: 600; }
 .toast-action strong, .toast-action span, .toast-text { overflow-wrap: anywhere; }
-.toast-action span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.toast-action small { color: var(--acc); }
-.toast-close { flex-shrink: 0; padding: 0; width: 24px; height: 24px; border: 0;
-  background: none; color: var(--fg2); font-size: 18px; }
-.toast-action:focus-visible, .toast-close:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
-.toast-enter-active, .toast-leave-active { transition: opacity 160ms ease, transform 160ms ease; }
-.toast-enter-from, .toast-leave-to { opacity: 0; transform: translateX(12px); }
+.toast-text { flex: 1; line-height: 1.45; }
+.toast-action span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 12.5px; color: var(--fg2); }
+.toast-action small { color: var(--link, var(--acc)); font-size: 11.5px; font-weight: 500; }
+.toast-close {
+  flex-shrink: 0;
+  padding: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--fg2);
+  font-size: 16px;
+  display: inline-grid;
+  place-items: center;
+}
+.toast-close:hover { background: color-mix(in srgb, var(--fg) 10%, transparent); color: var(--fg); }
+.toast-action:focus-visible, .toast-close:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.toast-enter-active, .toast-leave-active {
+  transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.toast-enter-from, .toast-leave-to { opacity: 0; transform: translateX(16px) scale(0.97); }
 @media (prefers-reduced-motion: reduce) {
   .toast-enter-active, .toast-leave-active { transition: none; }
 }

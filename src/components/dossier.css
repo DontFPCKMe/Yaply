@@ -1,60 +1,60 @@
 /* The two panels share the same geometry, including when mounted outside .console. */
-.pf-mask:has(> .dossier.pf) { align-items:center; justify-content:center; backdrop-filter:blur(1px) }
+.pf-mask:has(> .dossier.pf) { align-items:center; justify-content:center; backdrop-filter:blur(2px) }
 aside.gp.gp-group.dossier, aside.pf.dossier {
   width:min(var(--yh-profile-width,780px),calc(100vw - 48px)); height:min(580px,calc(100dvh - 72px));
-  border:1px solid var(--line); border-radius:20px; overflow:hidden; box-sizing:border-box;
-  color:var(--fg); background:var(--card); box-shadow:0 24px 90px #0004; outline:none;
+  border:1px solid var(--line); border-radius:12px; overflow:hidden; box-sizing:border-box;
+  color:var(--fg); background:var(--card); box-shadow:var(--shadow); outline:none;
 }
 aside.gp.gp-group.dossier { inset:0; margin:auto }
-aside.dossier:is(.gp,.pf) > header { padding:8px 16px; min-height:50px; box-sizing:border-box; background:var(--card) }
+aside.dossier:is(.gp,.pf) > header { padding:8px 14px; min-height:46px; box-sizing:border-box; background:var(--rail); border-bottom:1px solid var(--line) }
 aside.dossier.gp > header > .gp-tool { order:2 }
-aside.dossier.gp > header > b { padding-left:6px }
+aside.dossier.gp > header > b { padding-left:6px; font-size:13.5px; font-weight:600 }
 aside.dossier:is(.gp,.pf) :is(.gp-body,.pf-loaded) {
   min-height:0; display:grid; grid-template-columns:var(--yh-profile-side,240px) minmax(0,1fr);
   grid-template-rows:auto minmax(0,1fr); padding:0; overflow:hidden; scrollbar-gutter:auto; background:var(--card);
 }
 .dossier .dossier-side {
-  grid-row:1 / -1; min-width:0; padding:28px 18px; overflow:auto; text-align:center;
-  background:linear-gradient(160deg,var(--acc-soft),transparent 52%),var(--bg);
+  grid-row:1 / -1; min-width:0; padding:26px 18px; overflow:auto; text-align:center;
+  background:var(--rail);
   border-right:1px solid var(--line); scrollbar-width:thin;
 }
-.dossier .dossier-detail { min-width:0; padding:6px 24px 22px; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; overflow-wrap:anywhere }
+.dossier .dossier-detail { min-width:0; padding:6px 22px 22px; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; overflow-wrap:anywhere }
 .dossier.pf .dossier-detail { grid-row:1 / -1; grid-column:2; padding-top:16px }
-.dossier .dossier-side :is(.gp-identity,.pf-top) { display:flex; flex-direction:column; align-items:center; height:auto; gap:16px }
+.dossier .dossier-side :is(.gp-identity,.pf-top) { display:flex; flex-direction:column; align-items:center; height:auto; gap:14px }
 .dossier .dossier-side :is(.gp-avatar,.pf-top img) {
-  width:86px; height:86px; border-radius:30%; border:3px solid var(--card); box-shadow:0 6px 20px #0002;
+  width:82px; height:82px; border-radius:22%; border:1px solid var(--line); box-shadow:var(--shadow-sm, 0 2px 8px rgba(0,0,0,.08));
 }
 .dossier .dossier-side :is(.gp-identity-text,.pf-top > div) { width:100% }
-.dossier .dossier-side :is(.gp-identity h2,.pf-name) { font-size:20px; line-height:1.35; display:block; overflow:visible; overflow-wrap:anywhere }
+.dossier .dossier-side :is(.gp-identity h2,.pf-name) { font-size:18px; font-weight:600; letter-spacing:-.015em; line-height:1.35; display:block; overflow:visible; overflow-wrap:anywhere }
 .dossier .dossier-side :is(.gp-identity-meta,.pf-tags) { justify-content:center; margin:8px 0 }
-.dossier .dossier-side :is(.gp-id,.pf-id) { padding:6px; font-variant-numeric:tabular-nums }
-.dossier .dossier-side :is(.gp-quick-actions,.pf-actions) { display:grid; grid-template-columns:1fr; gap:8px; margin:22px 0 0; padding:0; border:none }
-.dossier .dossier-side :is(.gp-quick-actions,.pf-actions) button { background:var(--card); color:var(--fg); min-height:40px; font-size:13px; border:1px solid var(--line); border-radius:10px }
-.dossier .dossier-side :is(.gp-quick-actions,.pf-actions) button:first-child { background:var(--acc); color:var(--on-acc); border-color:transparent }
+.dossier .dossier-side :is(.gp-id,.pf-id) { padding:5px 8px; font-variant-numeric:tabular-nums; border-radius:6px }
+.dossier .dossier-side :is(.gp-quick-actions,.pf-actions) { display:grid; grid-template-columns:1fr; gap:7px; margin:20px 0 0; padding:0; border:none }
+.dossier .dossier-side :is(.gp-quick-actions,.pf-actions) button { background:var(--card); color:var(--fg); min-height:36px; font-size:13px; font-weight:500; border:1px solid var(--line); border-radius:8px }
+.dossier .dossier-side :is(.gp-quick-actions,.pf-actions) button:first-child { background:var(--acc); color:var(--on-acc); border-color:transparent; box-shadow:inset 0 1px 0 rgba(255,255,255,.16) }
 .dossier .dossier-side .gp-quick-actions button:first-child svg { color:inherit }
 .dossier .dossier-side .pf-identity { background:none; border:none; padding:0 }
 .dossier .dossier-side .pf-highlights span { font-size:11px }
 .dossier.pf .dossier-detail .pf-grid { display:block; background:none; border:none; margin:0; padding:0 }
-.dossier.pf .pf-grid .kv { display:flex; flex-direction:row; justify-content:space-between; padding:11px 0; border-bottom:1px solid var(--line); gap:14px }
-.dossier.pf .pf-grid .kv span:last-child { text-align:right }
+.dossier.pf .pf-grid .kv { display:flex; flex-direction:row; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line); gap:14px }
+.dossier.pf .pf-grid .kv span:last-child { text-align:right; font-variant-numeric:tabular-nums }
 .dossier.pf .dossier-detail .ba-chip { white-space:normal; max-width:100%; overflow-wrap:anywhere }
-.dossier.gp .gp-body .gp-tabs { margin:16px 22px 4px; background:var(--bg); border:0; border-radius:11px; padding:4px; height:42px; box-sizing:border-box }
-.dossier.gp .gp-body .gp-tabs::before { top:4px; left:4px; width:calc((100% - 8px) / var(--gp-tab-count)); height:calc(100% - 8px); border-radius:8px; background:var(--card); box-shadow:0 1px 5px #0002 }
-.dossier.gp .gp-body .gp-tabs button { position:relative; font-size:13px }
-.dossier.gp .gp-body .gp-tabs button[aria-selected=true] { color:var(--fg) }
+.dossier.gp .gp-body .gp-tabs { margin:14px 22px 4px; background:var(--card2); border:1px solid var(--line); border-radius:8px; padding:2px; height:34px; box-sizing:border-box }
+.dossier.gp .gp-body .gp-tabs::before { top:2px; left:2px; width:calc((100% - 4px) / var(--gp-tab-count)); height:calc(100% - 4px); border-radius:6px; background:var(--card); box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 .5px rgba(0,0,0,.04) }
+.dossier.gp .gp-body .gp-tabs button { position:relative; font-size:12.5px; font-weight:500 }
+.dossier.gp .gp-body .gp-tabs button[aria-selected=true] { color:var(--fg); font-weight:550 }
 .dossier.gp .dossier-detail .group-card { padding:16px 2px; border:0; border-bottom:1px solid var(--line); background:transparent; border-radius:0; box-shadow:none }
 .dossier.gp .dossier-detail .group-card:last-child { border:0 }
-.dossier .notify-status { display:flex; gap:10px; align-items:center; padding:14px; border-radius:10px; background:var(--acc-soft); font-size:13px; line-height:1.6 }
+.dossier .notify-status { display:flex; gap:10px; align-items:center; padding:12px 14px; border-radius:9px; border:1px solid var(--line); background:var(--card2); font-size:12.5px; line-height:1.6 }
 .dossier .notify-status svg { color:var(--acc); flex-shrink:0 }
-.dossier:is(.pf,.gp) button { transition:background-color .16s,color .16s,scale .14s,filter .16s }
-.dossier:is(.pf,.gp) button:enabled:hover { filter:brightness(1.1); box-shadow:inset 0 0 0 1px var(--acc) }
-.dossier:is(.pf,.gp) button:enabled:active { scale:.97 }
+.dossier:is(.pf,.gp) button { transition:background-color .14s cubic-bezier(.16,1,.3,1),color .14s,border-color .14s,scale .12s,filter .14s }
+.dossier:is(.pf,.gp) button:enabled:hover { filter:brightness(1.04) }
+.dossier:is(.pf,.gp) button:enabled:active { scale:.98 }
 @media(max-width:710px) {
   aside.gp.gp-group.dossier,aside.pf.dossier { width:100vw; height:100dvh; border:0; border-radius:0 }
   aside.dossier:is(.gp,.pf) :is(.gp-body,.pf-loaded) { display:block; overflow:auto }
-  .dossier .dossier-side { padding:15px; border:0; overflow:visible }
+  .dossier .dossier-side { padding:15px; border:0; border-bottom:1px solid var(--line); overflow:visible }
   .dossier .dossier-side :is(.gp-identity,.pf-top) { flex-direction:row; text-align:left }
-  .dossier .dossier-side :is(.gp-avatar,.pf-top img) { width:60px; height:60px }
+  .dossier .dossier-side :is(.gp-avatar,.pf-top img) { width:58px; height:58px }
   .dossier .dossier-side :is(.gp-identity-meta,.pf-tags) { justify-content:start; margin:4px 0 }
   .dossier .dossier-side :is(.gp-quick-actions,.pf-actions) { display:flex; margin-top:12px }
   .dossier .dossier-side :is(.gp-quick-actions,.pf-actions) button { flex:1; min-width:0; padding:7px 2px; font-size:12px }

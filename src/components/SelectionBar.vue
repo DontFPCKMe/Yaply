@@ -29,13 +29,14 @@ const total = computed(() => chat.state.messages.length)
 <style scoped>
 .selbar {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 8px 16px; background: var(--acc-soft); border-bottom: 1px solid var(--line);
-  animation: sel-in .16s ease-out;
+  padding: 7px 14px; background: var(--card2); border-bottom: 1px solid var(--line);
+  animation: sel-in 150ms cubic-bezier(.16, 1, .3, 1);
 }
-@keyframes sel-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-.sel-count { font-size: 13px; color: var(--fg2); }
-.sel-count b { color: var(--acc); }
+@keyframes sel-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.sel-count { font-size: 12.5px; color: var(--fg2); font-variant-numeric: tabular-nums; }
+.sel-count b { color: var(--fg); font-weight: 600; }
 .sel-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-.ghost.danger { color: var(--err); border-color: color-mix(in srgb, var(--err) 40%, transparent); }
-.ghost.danger:hover { background: color-mix(in srgb, var(--err) 14%, transparent); color: var(--err); }
+.ghost.danger { color: var(--err); border-color: color-mix(in srgb, var(--err) 32%, var(--line)); }
+.ghost.danger:hover { background: color-mix(in srgb, var(--err) 12%, transparent); color: var(--err); }
+@media (prefers-reduced-motion: reduce) { .selbar { animation: none; } }
 </style>

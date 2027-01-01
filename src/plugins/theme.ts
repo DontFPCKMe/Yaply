@@ -87,7 +87,9 @@ function migratePreset(p: string | undefined): string {
 }
 
 export const PRESETS: ThemePreset[] = [
-  /* 默认主题（用户指定名）：M3 浅紫调，随明暗切换 */
+  /* macOS Flat 双模扁平预设（随明暗无缝切换） */
+  { id: 'macos', name: 'macOS 扁平蓝', group: '内置', mode: 'light', accent: '#0066d6', bg: '#f5f5f7', rail: '#ececef', card: '#ffffff', border: '#dcdce2', fg: '#1d1d1f', fg2: '#636369' },
+  /* 经典内置预设（保留测试契约）：M3 浅紫调，随明暗切换 */
   { id: 'kobe', name: '科比紫', group: '内置', mode: 'dark', accent: '#d0bcff', bg: '#141218', rail: '#1d1b20', card: '#211f26' },
   { id: 'yunhu', name: '云湖蓝', group: '内置', mode: 'dark', accent: '#5a8cf8' },
   { id: 'midnight', name: '深夜紫', group: '内置', mode: 'dark', accent: '#a78bfa', bg: '#141225', rail: '#0d0b1a', card: '#1d1a33' },

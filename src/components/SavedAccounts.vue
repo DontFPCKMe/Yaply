@@ -48,15 +48,28 @@ async function forget(account: any) {
 </template>
 
 <style scoped>
-.saved-accounts { display: grid; gap: 8px; }
-.saved-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
-.saved-account { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; transition: background .18s, border-color .18s; }
-.saved-account:hover, .saved-account.current { background: var(--card2); }
-.saved-account img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
-.saved-account-info { display: grid; gap: 3px; flex: 1; min-width: 0; }
-.saved-account-info strong { font-size: 14px; }
-.saved-account-info span { color: var(--fg2); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.current-label { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--acc); }
-.saved-hint { margin: 6px 0 0; line-height: 1.6; }
-@media(max-width: 560px) { .saved-account { flex-wrap: wrap; } .saved-account-info { min-width: 120px; } }
+.saved-accounts { display: grid; gap: 6px; }
+.saved-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--fg2); }
+.saved-heading strong { color: var(--fg); font-weight: 600; }
+.saved-account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition:
+    background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.saved-account:hover { background: var(--card2); border-color: var(--line2); }
+.saved-account.current { background: var(--acc-soft); border-color: color-mix(in srgb, var(--acc) 32%, var(--line)); }
+.saved-account img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+.saved-account-info { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.saved-account-info strong { font-size: 13.5px; font-weight: 600; }
+.saved-account-info span { color: var(--fg2); font-size: 11.5px; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.current-label { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 550; color: var(--link, var(--acc)); }
+.saved-hint { margin: 4px 0 0; line-height: 1.55; }
+@media (max-width: 560px) { .saved-account { flex-wrap: wrap; } .saved-account-info { min-width: 120px; } }
 </style>

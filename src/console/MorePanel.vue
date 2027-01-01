@@ -64,51 +64,116 @@ function cellClick(p: any) {
 
 <style scoped>
 .mp-mask {
-  position: fixed; inset: 0; z-index: 80; background: rgba(0, 0, 0, .45);
-  display: grid; place-items: center; backdrop-filter: blur(4px);
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  background: rgba(0, 0, 0, 0.28);
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 .mp-box {
-  width: min(560px, 92vw); max-height: 80vh; overflow: auto;
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, .45); padding: 18px 20px 22px;
+  width: min(540px, 92vw);
+  max-height: 80vh;
+  overflow: auto;
+  background: var(--popover-bg, var(--card));
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 16px 18px 20px;
 }
-.mp-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-.mp-title { font-size: 17px; font-weight: 600; flex: 1; }
+.mp-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.mp-title { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; flex: 1; }
 .mp-manage {
-  display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px;
-  color: var(--fg2); background: none; border: none; cursor: pointer; padding: 4px 8px; border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--fg);
+  background: var(--card);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 7px;
+  box-shadow: var(--shadow-sm);
 }
-.mp-manage:hover { background: var(--card2); color: var(--fg); }
-.mp-manage.on { background: var(--acc); color: #fff; }
+.mp-manage:hover { background: var(--card2); border-color: var(--line2); }
+.mp-manage.on { background: var(--acc); color: var(--on-acc, #ffffff); border-color: transparent; }
 .mp-x {
-  width: 26px; height: 26px; border-radius: 7px; border: none; background: none;
-  color: var(--fg2); font-size: 17px; line-height: 1; cursor: pointer;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+  color: var(--fg2);
+  font-size: 15px;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: none;
 }
-.mp-x:hover { background: var(--card2); color: var(--fg); }
+.mp-x:hover { background: color-mix(in srgb, var(--fg) 15%, transparent); color: var(--fg); }
 .mp-hint {
-  font-size: 12px; color: var(--acc); background: var(--acc-soft, var(--card2));
-  border-radius: 8px; padding: 6px 10px; margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--link, var(--acc));
+  background: var(--acc-soft);
+  border: 1px solid color-mix(in srgb, var(--acc) 24%, var(--line));
+  border-radius: 8px;
+  padding: 7px 11px;
+  margin-bottom: 10px;
 }
-.mp-sec { font-size: 12px; color: var(--fg2); margin: 10px 0 8px; }
-.mp-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.mp-sec { font-size: 11.5px; font-weight: 550; color: var(--fg2); margin: 12px 0 8px; }
+.mp-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .mp-cell {
-  position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px;
-  padding: 16px 6px 12px; border-radius: 10px; border: none; cursor: pointer;
-  background: var(--card2); color: var(--fg); font-size: 12px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  background: var(--card);
+  color: var(--fg);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: none;
+  transition:
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.mp-cell:hover { background: var(--acc-soft, var(--card)); outline: 1px solid var(--line); }
-.mp-cell.on { outline: 1px solid var(--acc); background: var(--acc-soft, var(--card2)); }
-/* 编辑态：卡片轻微抖动（QQ 管理态观感）+ 虚线描边 */
-.mp-grid.editing .mp-cell { outline: 1.5px dashed var(--line); animation: mp-wiggle 1.2s ease-in-out infinite; }
-.mp-grid.editing .mp-cell.on { outline-color: var(--acc); }
+.mp-cell:hover { background: var(--card2); border-color: var(--line2); }
+.mp-cell:active { transform: scale(0.97); }
+.mp-cell.on {
+  border-color: color-mix(in srgb, var(--acc) 45%, var(--line));
+  background: var(--acc-soft);
+  color: var(--link, var(--acc));
+}
+.mp-grid.editing .mp-cell { border-style: dashed; border-color: var(--line2); animation: mp-wiggle 0.95s ease-in-out infinite; }
+.mp-grid.editing .mp-cell.on { border-color: var(--acc); }
 @keyframes mp-wiggle {
   0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-.6deg); }
-  75% { transform: rotate(.6deg); }
+  25% { transform: rotate(-0.8deg); }
+  75% { transform: rotate(0.8deg); }
 }
 .mp-tag {
-  position: absolute; top: 4px; right: 4px; font-style: normal; font-size: 9.5px;
-  color: var(--acc); background: var(--card); padding: 1px 5px; border-radius: 6px;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-style: normal;
+  font-size: 9.5px;
+  color: var(--link, var(--acc));
+  background: var(--card);
+  padding: 1px 5px;
+  border-radius: 5px;
   border: 1px solid var(--line);
 }
 .mp-tag.add { color: var(--fg2); }

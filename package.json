@@ -10,6 +10,7 @@
     "build": "node scripts/preflight.mjs && vite build",
     "preview": "vite preview",
     "serve": "node server.ts",
+    "lint": "node scripts/preflight.mjs && vue-tsc --noEmit",
     "typecheck": "vue-tsc --noEmit",
     "test:chat": "node scripts/test-chat-regressions.mjs",
     "test:kernel": "tsx test-kernel.mjs",

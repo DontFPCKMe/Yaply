@@ -194,17 +194,19 @@ async function checkUpdate() {
           <button class="rail-btn" title="菜单" @click.stop="menuOpen = !menuOpen">
             <Icon name="menu" />
           </button>
-          <div v-if="menuOpen" v-ui-editable="{ id: 'navigation-menu', label: '主菜单' }" class="rail-menu" @click.stop>
-            <button class="rm-item" @click="pick('files')"><Icon name="folder" :size="15" /> 文件</button>
-            <button class="rm-item" :disabled="!has('/theme')" @click="pick('palette')"><Icon name="palette" :size="15" /> 调色盘</button>
-            <div class="rm-sep"></div>
-            <button class="rm-item" @click="pick('updates')"><Icon name="download" :size="15" /> 检查更新</button>
-            <button class="rm-item" :disabled="!has('/plugins')" @click="pick('help')"><Icon name="help" :size="15" /> 帮助</button>
-            <button class="rm-item" :disabled="!has('/about')" @click="go('/about')"><Icon name="star" :size="15" /> 关于</button>
-            <button class="rm-item" @click="pick('lock')"><Icon name="lock" :size="15" /> 锁定</button>
-            <div class="rm-sep"></div>
-            <button class="rm-item danger" @click="pick('logout')"><Icon name="logout" :size="15" /> 退出账号</button>
-          </div>
+          <Transition name="mac-pop">
+            <div v-if="menuOpen" v-ui-editable="{ id: 'navigation-menu', label: '主菜单' }" class="rail-menu" @click.stop>
+              <button class="rm-item" @click="pick('files')"><Icon name="folder" :size="15" /> 文件</button>
+              <button class="rm-item" :disabled="!has('/theme')" @click="pick('palette')"><Icon name="palette" :size="15" /> 调色盘</button>
+              <div class="rm-sep"></div>
+              <button class="rm-item" @click="pick('updates')"><Icon name="download" :size="15" /> 检查更新</button>
+              <button class="rm-item" :disabled="!has('/plugins')" @click="pick('help')"><Icon name="help" :size="15" /> 帮助</button>
+              <button class="rm-item" :disabled="!has('/about')" @click="go('/about')"><Icon name="star" :size="15" /> 关于</button>
+              <button class="rm-item" @click="pick('lock')"><Icon name="lock" :size="15" /> 锁定</button>
+              <div class="rm-sep"></div>
+              <button class="rm-item danger" @click="pick('logout')"><Icon name="logout" :size="15" /> 退出账号</button>
+            </div>
+          </Transition>
         </div>
       </div>
     </UiNode>
@@ -240,22 +242,31 @@ async function checkUpdate() {
     <!-- 统一 web 确认框（替代 window.confirm，z-index 最高档） -->
     <ConfirmDialog />
 
-    <!-- 更多功能宫格（仿 QQ 截图 3，含常驻管理） -->
-    <MorePanel v-if="moreOpen2" :pages="gridPages" :pinned="pinnedPages"
-               @go="(p: string) => { go(p); moreOpen2 = false }"
-               @manage="go('/plugins'); moreOpen2 = false"
-               @pin="(p: string) => toggleMorePin(p)"
-               @close="moreOpen2 = false" />
+    <!-- 更多功能宫格（macOS 控制中心浮板，含常驻管理） -->
+    <Transition name="mac-modal">
+      <MorePanel v-if="moreOpen2" :pages="gridPages" :pinned="pinnedPages"
+                 @go="(p: string) => { go(p); moreOpen2 = false }"
+                 @manage="go('/plugins'); moreOpen2 = false"
+                 @pin="(p: string) => toggleMorePin(p)"
+                 @close="moreOpen2 = false" />
+    </Transition>
   </UiNode>
 </template>
 
 <style>
 .yh-screen{height:100%;min-height:0;min-width:0;display:flex;flex-direction:column}.yh-screen> :is(.k-layout,.chat-page){flex:1;min-height:0}
+.mac-pop-enter-active,.mac-pop-leave-active{transition:opacity 140ms cubic-bezier(.16,1,.3,1),transform 140ms cubic-bezier(.16,1,.3,1);transform-origin:left bottom}
+.mac-pop-enter-from,.mac-pop-leave-to{opacity:0;transform:scale(.95) translateY(4px)}
+.mac-modal-enter-active,.mac-modal-leave-active{transition:opacity 160ms cubic-bezier(.16,1,.3,1)}
+.mac-modal-enter-from,.mac-modal-leave-to{opacity:0}
+.mac-modal-enter-active .mp-box,.mac-modal-leave-active .mp-box{transition:transform 160ms cubic-bezier(.16,1,.3,1)}
+.mac-modal-enter-from .mp-box,.mac-modal-leave-to .mp-box{transform:scale(.96) translateY(6px)}
+@media(prefers-reduced-motion:reduce){.mac-pop-enter-active,.mac-pop-leave-active,.mac-modal-enter-active,.mac-modal-leave-active,.mac-modal-enter-active .mp-box,.mac-modal-leave-active .mp-box{transition:none}}
 </style>
 
 <style scoped>
 .rail-badge.request-dot { background: #d92d45; }
-.rail-request-badge-enter-active, .rail-request-badge-leave-active { transition: opacity .18s, transform .18s; }
+.rail-request-badge-enter-active, .rail-request-badge-leave-active { transition: opacity .16s cubic-bezier(.16,1,.3,1), transform .16s cubic-bezier(.16,1,.3,1); }
 .rail-request-badge-enter-from, .rail-request-badge-leave-to { opacity: 0; transform: scale(.5); }
 @media (prefers-reduced-motion: reduce) {
   .rail-request-badge-enter-active, .rail-request-badge-leave-active { transition: none; }
@@ -266,77 +277,75 @@ async function checkUpdate() {
 .console.nav-drawer{grid-template-columns:0 minmax(0,1fr);position:relative}
 .console.nav-drawer .chat-page.drawer-open .chat-side{z-index:67}
 .console.nav-drawer .chat-page.drawer-open .drawer-mask{z-index:66}
-.console.nav-drawer .rail .rail-av{width:50px;height:50px;flex-basis:50px;align-self:flex-start;margin-left:18px}
-.console.nav-drawer .drawer-account{padding:2px 18px 14px;font-weight:600;border-bottom:1px solid var(--line);width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.console.nav-drawer .rail :is(.rail-items,.rail-foot,.rail-menu-wrap){width:100%;gap:2px}
-.console.nav-drawer .rail .rail-btn{display:flex;justify-content:flex-start;align-items:center;gap:20px;padding:0 20px;flex-shrink:0;width:100%;height:44px;border-radius:0}
-.console.nav-drawer .rail-btn::after{content:attr(title);font-size:14px;text-align:left;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.console.nav-drawer .rail .rail-av{width:46px;height:46px;flex-basis:46px;align-self:flex-start;margin-left:16px}
+.console.nav-drawer .drawer-account{padding:4px 16px 12px;font-weight:600;border-bottom:1px solid var(--line);width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.console.nav-drawer .rail :is(.rail-items,.rail-foot,.rail-menu-wrap){width:100%;gap:2px;padding-inline:8px;box-sizing:border-box}
+.console.nav-drawer .rail .rail-btn{display:flex;justify-content:flex-start;align-items:center;gap:14px;padding:0 12px;flex-shrink:0;width:100%;height:38px;border-radius:8px}
+.console.nav-drawer .rail-btn::after{content:attr(title);font-size:13.5px;text-align:left;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .console.nav-drawer .rail-menu{bottom:42px;left:12px}
-.console.nav-drawer .rail{width:min(280px,85vw);visibility:hidden;transform:translateX(-105%);transition:transform var(--yh-drawer-time,190ms) cubic-bezier(.2,0,0,1),visibility 0s var(--yh-drawer-time,190ms)}
-.console.nav-drawer.nav-expanded .rail{visibility:visible;transform:none;transition-delay:0s;box-shadow:0 5px 24px #0002}
-.console.nav-drawer .nav-shade{position:absolute;inset:0;z-index:69;border:0;border-radius:0;background:#0004;animation:yh-design-fade var(--yh-drawer-time,190ms) ease-out}
+.console.nav-drawer .rail{width:min(264px,85vw);visibility:hidden;transform:translateX(-105%);transition:transform var(--yh-drawer-time,180ms) cubic-bezier(.16,1,.3,1),visibility 0s var(--yh-drawer-time,180ms)}
+.console.nav-drawer.nav-expanded .rail{visibility:visible;transform:none;transition-delay:0s;box-shadow:var(--shadow)}
+.console.nav-drawer .nav-shade{position:absolute;inset:0;z-index:69;border:0;border-radius:0;background:rgba(0,0,0,.32);animation:yh-design-fade var(--yh-drawer-time,180ms) ease-out}
 @media(prefers-reduced-motion:reduce){.console.nav-drawer .rail{transition:none}.console.nav-drawer .nav-shade{animation:none}}
 </style>
 
 <style>
-.desktop-controls .desktop-bar{display:flex;height:48px;align-items:center;gap:14px;padding:0 10px;background:var(--card);border-bottom:1px solid var(--line);box-sizing:border-box}
-.desktop-controls .desktop-bar + .yh-screen{height:calc(100% - 48px)}
-.desktop-controls .desktop-bar button{display:grid;place-items:center;width:36px;height:36px;border-radius:50%!important;padding:0;color:var(--fg2)}
+.desktop-controls .desktop-bar{display:flex;height:46px;align-items:center;gap:12px;padding:0 12px;background:var(--popover-bg,var(--card));border-bottom:1px solid var(--line);box-sizing:border-box}
+.desktop-controls .desktop-bar + .yh-screen{height:calc(100% - 46px)}
+.desktop-controls .desktop-bar button{display:grid;place-items:center;width:32px;height:32px;border-radius:7px!important;padding:0;color:var(--fg2);box-shadow:none}
 .desktop-controls .composer .line{position:relative}
 .desktop-controls .composer .line:after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--acc);scale:0 1;pointer-events:none}
 .desktop-controls .returning .menu-lines{transform:rotate(180deg);color:var(--acc)}
 .desktop-controls .menu-lines path{transform-origin:21px 12px}
 .desktop-controls .returning .menu-lines path:first-child{transform:rotate(45deg) scaleX(.57) translateY(6px)}
 .desktop-controls .returning .menu-lines path:last-child{transform:rotate(-45deg) scaleX(.57) translateY(-6px)}
-.desktop-controls .settings-content .k-card{border:none!important;background:var(--card)!important;box-shadow:none!important;border-radius:6px!important;margin-bottom:12px}
-.desktop-controls .settings-content .k-card-head{background:transparent!important;color:var(--acc)!important;border:none!important;font-weight:600}
-.desktop-controls .settings-content .kv:has(>input[type=checkbox]){display:flex;align-items:center;justify-content:space-between;min-height:42px;cursor:pointer}
-.desktop-controls .settings-content input[type=checkbox]{appearance:none!important;display:inline-block;flex:none;width:34px!important;min-width:34px;height:16px!important;margin:4px 3px;padding:0!important;border:none!important;border-radius:10px!important;background:var(--fg2)!important;vertical-align:middle;cursor:pointer;position:relative}
-.desktop-controls .settings-content input[type=checkbox]::before{content:"";position:absolute;left:-1px;top:-2px;width:20px;height:20px;box-sizing:border-box;border-radius:50%;background:var(--card);border:2px solid var(--fg2)}
-.desktop-controls .settings-content input[type=checkbox]:checked{background:var(--acc)!important}
-.desktop-controls .settings-content input[type=checkbox]:checked::before{transform:translateX(16px);border-color:var(--acc)}
-.desktop-controls .settings-content input[type=checkbox]:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
-.desktop-controls .settings-content input[type=checkbox]:disabled{opacity:.5;cursor:default}
+.desktop-controls .settings-content .k-card{border:1px solid var(--line)!important;background:var(--card)!important;box-shadow:none!important;border-radius:10px!important;margin-bottom:14px}
+.desktop-controls .settings-content .k-card-head{background:transparent!important;color:var(--fg)!important;border-bottom:1px solid var(--line)!important;font-weight:600}
+.desktop-controls .settings-content .kv:has(>input[type=checkbox]){display:flex;align-items:center;justify-content:space-between;min-height:42px;cursor:pointer;border-radius:7px;padding-inline:4px}
+.desktop-controls .settings-content input[type=checkbox]{appearance:none!important;display:inline-block;flex:none;width:34px!important;min-width:34px;height:20px!important;margin:2px 0;padding:0!important;border:1px solid color-mix(in srgb,var(--line2) 70%,transparent)!important;border-radius:999px!important;background:color-mix(in srgb,var(--fg2) 34%,var(--card2))!important;vertical-align:middle;cursor:pointer;position:relative;transition:background-color 160ms cubic-bezier(.16,1,.3,1),border-color 160ms cubic-bezier(.16,1,.3,1)}
+.desktop-controls .settings-content input[type=checkbox]::before,.desktop-controls .settings-content input[type=checkbox]::after{content:"";position:absolute;left:1px;top:1px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;background:#ffffff;border:0;box-shadow:0 1px 3px rgba(0,0,0,.28);transition:transform 160ms cubic-bezier(.16,1,.3,1)}
+.desktop-controls .settings-content input[type=checkbox]:checked{background:var(--acc)!important;border-color:var(--acc)!important}
+.desktop-controls .settings-content input[type=checkbox]:checked::before,.desktop-controls .settings-content input[type=checkbox]:checked::after{transform:translateX(14px)}
+.desktop-controls .settings-content input[type=checkbox]:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.desktop-controls .settings-content input[type=checkbox]:disabled{opacity:.45;cursor:default}
 .desktop-controls .settings-content select{accent-color:var(--acc);border-radius:7px!important;background:var(--card2)!important;color:var(--fg)!important}
-
 </style>
 
 <style>
 @media(min-width:761px){
- .desktop-controls .settings-shell{grid-template-columns:clamp(218px,20vw,286px) minmax(0,1fr)}
+ .desktop-controls .settings-shell{grid-template-columns:clamp(220px,20vw,264px) minmax(0,1fr)}
  .desktop-controls .settings-content :is(.k-body,.k-header,.settings-results){
-   padding-inline:max(18px,calc((100% - var(--yh-settings-width,748px))/2))!important;
+   padding-inline:max(20px,calc((100% - var(--yh-settings-width,760px))/2))!important;
    box-sizing:border-box
  }
- .desktop-controls .settings-content .k-header{padding-block:24px 16px!important}
- .desktop-controls .settings-sidebar{padding:16px 12px;scrollbar-width:thin}
+ .desktop-controls .settings-content .k-header{padding-block:18px 14px!important}
+ .desktop-controls .settings-sidebar{padding:14px 10px;scrollbar-width:thin}
 }
-.desktop-controls .chat-header .head-side{gap:10px}
+.desktop-controls .chat-header .head-side{gap:8px}
 .desktop-controls .settings-content .k-card-body>.kv{gap:16px}
 @media(max-width:760px){
  .desktop-controls .chat-header .head-side{gap:4px}
  .desktop-controls .settings-content .k-card:not(.no-pad) .k-card-body{padding-inline:14px!important}
 }
-.desktop-controls .settings-content .k-body{scrollbar-width:thin;padding-top:4px!important}
-.desktop-controls .settings-content .k-card{margin-block:0 18px!important}
-.desktop-controls .settings-content .k-card-head{padding:18px 22px 10px;min-height:0}
-.desktop-controls .settings-content .k-card:not(.no-pad) .k-card-body{padding:10px 22px 18px}
-.desktop-controls .settings-content .kv{padding-block:10px;min-height:46px;box-sizing:border-box}
-.desktop-controls .settings-content .k-card-body>p.dim{margin-block:9px;line-height:1.65}
-.desktop-controls .settings-content .kv:has(>input[type=checkbox]){min-height:48px}
+.desktop-controls .settings-content .k-body{scrollbar-width:thin;padding-top:12px!important}
+.desktop-controls .settings-content .k-card{margin-block:0 14px!important}
+.desktop-controls .settings-content .k-card-head{padding:13px 18px 11px;min-height:0}
+.desktop-controls .settings-content .k-card:not(.no-pad) .k-card-body{padding:10px 18px 16px}
+.desktop-controls .settings-content .kv{padding-block:8px;min-height:42px;box-sizing:border-box}
+.desktop-controls .settings-content .k-card-body>p.dim{margin-block:8px;line-height:1.6}
+.desktop-controls .settings-content .kv:has(>input[type=checkbox]){min-height:44px}
 .desktop-controls .settings-content .kv>input[type=checkbox]{margin-left:auto}
-.desktop-controls .settings-content .kv:has(>input[type=checkbox]):hover{background:var(--card2)}
+.desktop-controls .settings-content .kv:has(>input[type=checkbox]):hover{background:color-mix(in srgb,var(--fg) 4%,transparent)}
 .desktop-controls .settings-content .kv>select{min-width:0;max-width:100%}
 .desktop-controls .message-row.inside-meta .msg-wrap{min-width:0}
 .desktop-controls .message-row.inside-meta:not(.right)>.av{flex-shrink:0}
 .desktop-controls .message-row .inside-time{line-height:1.2;margin:2px 0 -1px}
-.desktop-controls .composer .inline-tools{border-radius:50%!important}
-
+.desktop-controls .composer .inline-tools{border-radius:8px!important}
 </style>
 
 <style>
 .desktop-controls .message-row .bubble:has(> .els > :is(img.media,.video-wrap):only-child){
-  padding:var(--yh-media-inset,5px)!important;
+  padding:var(--yh-media-inset,4px)!important;
   width:fit-content!important;
 }
 .desktop-controls .message-row .bubble:has(> .els > :is(img.media,.video-wrap):only-child) > .meta:not(.inside-time){

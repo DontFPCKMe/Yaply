@@ -102,24 +102,91 @@ function tap(digit: string) {
 </template>
 
 <style scoped>
-.desktop-lock { position: fixed; inset: 0; padding: 20px; display: grid; place-items: center; overflow: auto; background: #13131c; color: #f5f2ff; }
-.lock-panel { width: min(100%, 380px); padding: 26px; border: 1px solid #444158; border-radius: 22px; background: #222131; text-align: center; animation: lock-in .2s ease-out; }
-.lock-icon { display: inline-grid; place-items: center; width: 50px; height: 50px; border-radius: 18px; background: #35314c; color: #d4c4ff; }
-.lock-panel h1 { margin: 14px 0 8px; font-size: 22px; }
+.desktop-lock {
+  position: fixed;
+  inset: 0;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  background: var(--bg);
+  color: var(--fg);
+}
+.lock-panel {
+  width: min(100%, 364px);
+  padding: 26px 24px 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  text-align: center;
+  animation: lock-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lock-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--acc-soft);
+  color: var(--link, var(--acc));
+  border: 1px solid color-mix(in srgb, var(--acc) 22%, var(--line));
+}
+.lock-panel h1 { margin: 12px 0 6px; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
 .recovery { display: grid; gap: 10px; margin-top: 16px; }
-.recovery p { font-size: 14px; text-align: left; }
-.lock-panel button.remove { color: #ffd9dc; background: #653742; }
-.lock-panel p { overflow-wrap: anywhere; }
-.lock-form { display: grid; gap: 12px; }
-.lock-panel p { line-height: 1.55; margin: 4px 0; color: #cbc5da; }
-.lock-form input { width: 100%; color: #fff; background: #181824; border: 1px solid #514c64; border-radius: 10px; padding: 10px 12px; text-align: center; }
-.lock-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-.lock-panel button { display: grid; place-items: center; min-height: 37px; border-radius: 10px; background: #353248; color: #f4edff; border: 0; transition: background .16s, transform .16s; }
-.lock-panel button.primary { background: #c9b6ff; color: #231841; padding: 0 15px; justify-self: stretch; }
-.lock-panel button:enabled:hover { filter: brightness(1.15); }
-.lock-panel button:enabled:active { transform: scale(.96); }
-.lock-panel button:disabled { opacity: .55; }
-.lock-panel .lock-error { color: #ffb6b6; }
-@keyframes lock-in { from { opacity: 0; transform: translateY(8px); } }
+.recovery p { font-size: 13px; text-align: left; }
+.lock-panel button.remove { color: #ffffff; background: var(--err); border-color: transparent; }
+.lock-panel p { overflow-wrap: anywhere; line-height: 1.55; margin: 4px 0; color: var(--fg2); font-size: 13px; }
+.lock-form { display: grid; gap: 12px; margin-top: 6px; }
+.lock-form input {
+  width: 100%;
+  height: 38px;
+  color: var(--fg);
+  background: var(--card2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+}
+.lock-form input:focus {
+  background: var(--card);
+  border-color: var(--acc);
+  box-shadow: 0 0 0 3px var(--acc-soft);
+}
+.lock-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.lock-panel button {
+  display: grid;
+  place-items: center;
+  min-height: 36px;
+  border-radius: 8px;
+  background: var(--card2);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lock-panel button:enabled:hover { background: color-mix(in srgb, var(--fg) 8%, var(--card2)); border-color: var(--line2); }
+.lock-panel button.primary {
+  background: var(--acc);
+  color: var(--on-acc, #ffffff);
+  border-color: transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  padding: 0 15px;
+  min-height: 38px;
+  font-weight: 550;
+  justify-self: stretch;
+}
+.lock-panel button.primary:enabled:hover { background: var(--acc2); }
+.lock-panel button:enabled:active { transform: scale(0.97); }
+.lock-panel button:disabled { opacity: 0.45; }
+.lock-panel .lock-error { color: var(--err); font-size: 12.5px; }
+@keyframes lock-in { from { opacity: 0; transform: scale(0.98) translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lock-panel, .lock-panel button { animation: none; transition: none; } }
 </style>

@@ -211,26 +211,36 @@ async function copy(text: string, label: string) {
   min-width: 0;
 }
 .bot-sections {
-  display: flex;
-  gap: 5px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 18px;
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--card2);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  margin-bottom: 16px;
 }
 .bot-sections button {
   border: 0;
-  border-bottom: 3px solid transparent;
-  border-radius: 0;
-  padding: 10px 14px;
+  border-radius: 7px;
+  padding: 6px 14px;
+  background: transparent;
   color: var(--fg2);
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.bot-sections button:hover:not([aria-pressed='true']) {
+  color: var(--fg);
 }
 .bot-sections button[aria-pressed='true'] {
-  color: var(--link, var(--acc));
-  border-bottom-color: currentColor;
+  color: var(--fg);
+  background: var(--card);
+  font-weight: 550;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 0 0 .5px rgba(0, 0, 0, .04);
 }
 .bot-sections small {
   font-variant-numeric: tabular-nums;
   margin-left: 4px;
+  opacity: .75;
 }
 .bot-page :deep(.bot-search) {
   display: flex;
@@ -241,18 +251,20 @@ async function copy(text: string, label: string) {
 .bot-page :deep(.bot-search label) {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   background: var(--card2);
   color: var(--fg2);
-  border-radius: 20px;
+  border-radius: 8px;
   flex: 1;
   min-width: 0;
-  padding: 0 14px;
-  border: 1px solid transparent;
-  transition: border-color 0.16s;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  transition: border-color 140ms, box-shadow 140ms, background-color 140ms;
 }
 .bot-page :deep(.bot-search label:focus-within) {
+  background: var(--card);
   border-color: var(--acc);
+  box-shadow: 0 0 0 3px var(--acc-soft);
 }
 .bot-page :deep(.bot-search input) {
   flex: 1;
@@ -261,7 +273,8 @@ async function copy(text: string, label: string) {
   border: 0 !important;
   outline: 0 !important;
   box-shadow: none;
-  padding: 10px 0;
+  padding: 8px 0;
+  font-size: 13px;
 }
 .owned {
   padding-bottom: 12px;
@@ -283,8 +296,8 @@ async function copy(text: string, label: string) {
   color: var(--link);
 }
 .bot-form {
-  border-radius: 16px;
-  padding: 20px;
+  border-radius: 10px;
+  padding: 18px;
   background: var(--card);
   border: 1px solid var(--line);
 }

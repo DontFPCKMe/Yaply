@@ -90,37 +90,210 @@ const doToken = () => withBusy(() => auth.loginWithToken(token.value))
 </template>
 
 <style scoped>
-.login-saved { margin-top: 20px; max-height: min(38vh, 320px); overflow-y: auto; scrollbar-gutter: stable; padding-right: 4px; }
-.login-card.embedded { width: 100%; max-width: 520px; padding: 20px; background: var(--card); box-shadow: none; margin: 0; }
-.embedded h1 { font-size: 20px; margin-top: 0; }
-.account-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 12px; }
-.register-link { margin-inline-start:auto; padding:2px 0; min-height:28px; border:0; background:none; color:var(--link,var(--acc)); font:inherit; }
-.register-link:hover:not(:disabled) { text-decoration:underline; }
-.login-card h1:focus { outline:none; }
+.login-saved { margin-top: 12px; max-height: min(36vh, 300px); overflow-y: auto; scrollbar-gutter: stable; padding-right: 4px; }
+.login-card.embedded { width: 100%; max-width: 500px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: none; margin: 0; }
+.embedded h1 { font-size: 17px; margin-top: 0; text-align: left; }
+.account-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; margin-top: 12px; }
+.register-link { padding: 3px 8px; min-height: 28px; border: 0; border-radius: 6px; background: none; box-shadow: none; color: var(--link, var(--acc)); font: inherit; font-size: 13px; font-weight: 500; }
+.register-link:hover:not(:disabled) { background: var(--acc-soft); text-decoration: none; }
+.login-card h1:focus { outline: none; }
 </style>
 
 <style>
-html body .login-wrap:has(> .minimal-login){background:var(--tg-sidebar,var(--card));padding:24px 16px;box-sizing:border-box;overflow:auto}
-html body .login-wrap>.login-card.minimal-login,html body .login-card.minimal-login.embedded{width:min(100%,328px);max-width:100%;margin:auto;padding:0;border:0;box-shadow:none;background:none;border-radius:0;box-sizing:border-box}
-html body .minimal-login.login-card{--blue:var(--yh-login-blue,#168acd);color:var(--fg);text-align:left}
-html[data-theme=dark] .minimal-login.login-card,html[data-tg] .minimal-login.login-card{--blue:var(--yh-login-blue,#62b5f5)}
-html body .minimal-login.login-card .brand{display:block;width:76px;height:76px;object-fit:cover;margin:0 auto 20px;border-radius:0;box-shadow:none;border:none}
-html body .minimal-login.login-card h1{text-align:center;font-size:23px;line-height:1.3;font-weight:600;margin:0 0 22px}
-.minimal-login .sub{text-align:center}
-html body .minimal-login.login-card .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;background:none;padding:0;margin:0 0 22px;border:none;border-bottom:1px solid var(--line);border-radius:0}
-html body .minimal-login.login-card .tabs button{background:none;box-shadow:none;border:0;color:var(--fg2);font-size:14px;height:40px;padding:0}
-html body .minimal-login.login-card .tabs button:is(.on,:hover){color:var(--blue)}
-.minimal-login .tabs::after{content:'';position:absolute;bottom:-1px;left:0;width:33.333%;height:2px;background:var(--blue);border-radius:2px}
-.minimal-login .tabs[data-mode=phone]::after{transform:translateX(100%)}
-.minimal-login .tabs[data-mode=token]::after{transform:translateX(200%)}
-html body .minimal-login.login-card .login-fields input:not([type=checkbox]){background:none;border:0;border-radius:0;border-bottom:1px solid var(--line2);color:var(--fg);padding:7px 0;box-sizing:border-box;height:39px;font-size:15px;box-shadow:none;min-width:0}
-html body .minimal-login.login-card .login-fields input:not([type=checkbox]):focus{border-color:var(--blue);box-shadow:0 1px var(--blue);outline:none}
-html body .minimal-login.login-card .login-fields label{margin-bottom:0}
-html body .minimal-login.login-card button.main{background:var(--yh-login-action,#238acb);color:white;border:0;border-radius:8px;box-shadow:none;height:45px;margin-top:26px;font-weight:600}
-html body .minimal-login.login-card .account-footer{justify-content:center;margin-top:12px}
-html body .minimal-login.login-card :is(.register-link,.login-switcher summary){margin:0;color:var(--blue);font-size:14px;cursor:pointer;list-style:none;text-align:center;line-height:32px}
-.minimal-login .login-switcher summary:hover{text-decoration:underline}
-.minimal-login .login-switcher .login-saved{margin-top:10px;overflow:auto}
-@media(prefers-reduced-motion:no-preference){html:not([data-tg-still]) .minimal-login .tabs::after{transition:transform .18s ease-out}html:not([data-tg-still]) .minimal-login :is(.login-fields,.err,.login-switcher[open] .login-saved){animation:tide-in .16s ease-out}}
-@media(max-height:580px){html body .minimal-login.login-card .brand{width:48px;height:48px;margin-bottom:10px}html body .minimal-login.login-card h1{margin-bottom:12px;font-size:20px}}
+/* macOS Flat 登录窗体（默认激活；自定义 data-tg 主题包走下方分支） */
+html:not([data-tg]) body .login-wrap:has(> .minimal-login) {
+  background: var(--bg);
+  padding: 24px 16px;
+  box-sizing: border-box;
+  overflow: auto;
+}
+html:not([data-tg]) body .login-wrap > .login-card.minimal-login {
+  width: min(100%, 384px);
+  max-width: 100%;
+  margin: auto;
+  padding: 28px 26px 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  box-sizing: border-box;
+}
+html:not([data-tg]) body .minimal-login.login-card {
+  color: var(--fg);
+  text-align: left;
+}
+html:not([data-tg]) body .minimal-login.login-card .brand {
+  display: block;
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  margin: 0 auto 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card2);
+  box-shadow: var(--shadow-sm);
+}
+html:not([data-tg]) body .minimal-login.login-card:not(.embedded) h1 {
+  text-align: center;
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 0 0 18px;
+}
+html:not([data-tg]) .minimal-login .sub {
+  text-align: left;
+  margin-bottom: 14px;
+}
+
+/* macOS NSSegmentedControl 滑块分段器 */
+html:not([data-tg]) body .minimal-login.login-card .tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  position: relative;
+  background: var(--card2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 3px;
+  margin: 0 0 18px;
+}
+html:not([data-tg]) .minimal-login .tabs::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 3);
+  border-radius: 6px;
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.09);
+  pointer-events: none;
+}
+html:not([data-tg]) .minimal-login .tabs[data-mode=phone]::before { transform: translateX(100%); }
+html:not([data-tg]) .minimal-login .tabs[data-mode=token]::before { transform: translateX(200%); }
+html:not([data-tg]) body .minimal-login.login-card .tabs button {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-radius: 6px;
+  color: var(--fg2);
+  font-size: 12.5px;
+  font-weight: 500;
+  height: 28px;
+  padding: 0 8px;
+}
+html:not([data-tg]) body .minimal-login.login-card .tabs button:hover:not(:disabled) {
+  color: var(--fg);
+}
+html:not([data-tg]) body .minimal-login.login-card .tabs button.on {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+html:not([data-tg]) body .minimal-login.login-card .login-fields label {
+  margin: 12px 0 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg2);
+}
+html:not([data-tg]) body .minimal-login.login-card .login-fields label:first-child {
+  margin-top: 2px;
+}
+html:not([data-tg]) body .minimal-login.login-card .login-fields input:not([type=checkbox]) {
+  background: var(--card2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--fg);
+  padding: 0 11px;
+  box-sizing: border-box;
+  height: 36px;
+  font-size: 13.5px;
+  min-width: 0;
+}
+html:not([data-tg]) body .minimal-login.login-card .login-fields input:not([type=checkbox]):focus {
+  background: var(--card);
+  border-color: var(--acc);
+  box-shadow: 0 0 0 3px var(--acc-soft);
+  outline: none;
+}
+html:not([data-tg]) body .minimal-login.login-card button.main {
+  background: var(--acc);
+  color: var(--on-acc, #ffffff);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  height: 38px;
+  margin-top: 18px;
+  font-size: 13.5px;
+  font-weight: 550;
+}
+html:not([data-tg]) body .minimal-login.login-card button.main:hover:not(:disabled) {
+  background: var(--acc2);
+}
+html:not([data-tg]) .minimal-login .login-switcher {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+html:not([data-tg]) .minimal-login .login-switcher summary {
+  color: var(--fg2);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  line-height: 28px;
+  border-radius: 6px;
+  user-select: none;
+}
+html:not([data-tg]) .minimal-login .login-switcher summary::-webkit-details-marker { display: none; }
+html:not([data-tg]) .minimal-login .login-switcher summary::after {
+  content: '▾';
+  font-size: 11px;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+html:not([data-tg]) .minimal-login .login-switcher[open] summary::after {
+  transform: rotate(180deg);
+}
+html:not([data-tg]) .minimal-login .login-switcher summary:hover {
+  color: var(--fg);
+  background: var(--card2);
+}
+
+/* 兼容自定义 data-tg 主题包 */
+html[data-tg] body .login-wrap:has(> .minimal-login){background:var(--tg-sidebar,var(--card));padding:24px 16px;box-sizing:border-box;overflow:auto}
+html[data-tg] body .login-wrap>.login-card.minimal-login,html[data-tg] body .login-card.minimal-login.embedded{width:min(100%,328px);max-width:100%;margin:auto;padding:0;border:0;box-shadow:none;background:none;border-radius:0;box-sizing:border-box}
+html[data-tg] .minimal-login.login-card{--blue:var(--yh-login-blue,#62b5f5);color:var(--fg);text-align:left}
+html[data-tg] body .minimal-login.login-card .brand{display:block;width:76px;height:76px;object-fit:cover;margin:0 auto 20px;border-radius:0;box-shadow:none;border:none}
+html[data-tg] body .minimal-login.login-card h1{text-align:center;font-size:23px;line-height:1.3;font-weight:600;margin:0 0 22px}
+html[data-tg] body .minimal-login.login-card .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;background:none;padding:0;margin:0 0 22px;border:none;border-bottom:1px solid var(--line);border-radius:0}
+html[data-tg] body .minimal-login.login-card .tabs button{background:none;box-shadow:none;border:0;color:var(--fg2);font-size:14px;height:40px;padding:0}
+html[data-tg] body .minimal-login.login-card .tabs button:is(.on,:hover){color:var(--blue)}
+html[data-tg] .minimal-login .tabs::after{content:'';position:absolute;bottom:-1px;left:0;width:33.333%;height:2px;background:var(--blue);border-radius:2px}
+html[data-tg] .minimal-login .tabs[data-mode=phone]::after{transform:translateX(100%)}
+html[data-tg] .minimal-login .tabs[data-mode=token]::after{transform:translateX(200%)}
+html[data-tg] body .minimal-login.login-card .login-fields input:not([type=checkbox]){background:none;border:0;border-radius:0;border-bottom:1px solid var(--line2);color:var(--fg);padding:7px 0;box-sizing:border-box;height:39px;font-size:15px;box-shadow:none;min-width:0}
+html[data-tg] body .minimal-login.login-card .login-fields input:not([type=checkbox]):focus{border-color:var(--blue);box-shadow:0 1px var(--blue);outline:none}
+html[data-tg] body .minimal-login.login-card button.main{background:var(--yh-login-action,#238acb);color:white;border:0;border-radius:8px;box-shadow:none;height:45px;margin-top:26px;font-weight:600}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-tg-still]) .minimal-login .tabs::before,
+  html:not([data-tg-still]) .minimal-login .tabs::after {
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  html:not([data-tg-still]) .minimal-login :is(.login-fields, .err, .login-switcher[open] .login-saved) {
+    animation: tide-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@media (max-height: 580px) {
+  html body .minimal-login.login-card .brand { width: 46px; height: 46px; margin-bottom: 10px; }
+  html body .minimal-login.login-card h1 { margin-bottom: 12px; font-size: 17px; }
+}
 </style>

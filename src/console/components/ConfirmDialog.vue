@@ -41,28 +41,67 @@ function answer(ok: boolean) {
 
 <style scoped>
 .cf-mask {
-  z-index: 150; border: 0; background: transparent; padding: 0; color: var(--fg);
+  z-index: 20000;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--fg);
 }
 .cf-mask::backdrop {
-  background: rgba(0, 0, 0, .45); backdrop-filter: blur(3px);
+  background: rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 .cf-box {
-  width: min(360px, 90vw); background: var(--card); border: 1px solid var(--line);
-  border-radius: 14px; box-shadow: 0 18px 50px rgba(0, 0, 0, .5); padding: 20px;
-  display: flex; flex-direction: column; gap: 10px;
+  width: min(356px, 90vw);
+  background: var(--popover-bg, var(--card));
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
-.cf-title { font-size: 15px; font-weight: 600; }
-.cf-msg { font-size: 13px; color: var(--fg2); line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 44vh; overflow: auto; }
-.cf-row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+.cf-title { font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg); }
+.cf-msg {
+  font-size: 12.5px;
+  color: var(--fg2);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 44vh;
+  overflow: auto;
+}
+.cf-row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
 .cf-btn {
-  padding: 7px 18px; border-radius: 9px; border: 1px solid var(--line);
-  background: var(--card2); color: var(--fg); font-size: 13px; cursor: pointer;
+  padding: 6px 16px;
+  min-width: 72px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition:
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.cf-btn { transition: background-color 140ms ease, filter 140ms ease, transform 140ms ease; }
-.cf-btn:active { transform: scale(.98); }
+.cf-btn:hover { background: var(--card2); border-color: var(--line2); }
+.cf-btn:active { transform: scale(0.98); }
+.cf-btn.ok {
+  background: var(--acc);
+  border-color: transparent;
+  color: var(--on-acc, #ffffff);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.cf-btn.ok:hover { background: var(--acc2); }
+.cf-btn.ok.danger { background: var(--err); color: #ffffff; }
+.cf-btn.ok.danger:hover { filter: brightness(1.06); }
 @media (prefers-reduced-motion: reduce) { .cf-btn { transition: none; } }
-.cf-btn:hover { background: var(--line); }
-.cf-btn.ok { background: var(--acc); border-color: transparent; color: #fff; }
-.cf-btn.ok:hover { filter: brightness(1.1); }
-.cf-btn.ok.danger { background: var(--err); }
 </style>

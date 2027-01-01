@@ -127,17 +127,17 @@ function submit() {
 </template>
 
 <style scoped>
-.registration-fields,.sms-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; align-items:stretch; }
-.registration-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
-.phone-consent { display:flex; gap:8px; align-items:flex-start; margin-top:12px; color:var(--fg2); font-size:12px; line-height:1.6; }
-.phone-consent input { width:auto; margin:2px 0 0; }
-.phone-consent label { display:inline; margin:0; }
-.phone-consent a { margin-inline:2px; }
-.sms-row button { margin:0; white-space:nowrap; }
-.sms-challenge { display:grid; gap:8px; margin-top:12px; }
-.sms-challenge > button { justify-self:end; }
-.sms-status { margin-top:10px; font-size:12px; color:var(--fg2); }
-.auth-page-enter-active,.auth-page-leave-active { transition:opacity 150ms, transform 150ms cubic-bezier(.23,1,.32,1); }
-.auth-page-enter-from,.auth-page-leave-to { opacity:0; transform:translateY(-4px); }
-@media (prefers-reduced-motion:reduce) { .auth-page-enter-active,.auth-page-leave-active { transition:none; } }
+.registration-fields, .sms-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.registration-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.phone-consent { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; color: var(--fg2); font-size: 12px; line-height: 1.55; }
+.phone-consent input { width: 15px; height: 15px; margin: 2px 0 0; flex-shrink: 0; }
+.phone-consent label { display: inline; margin: 0; color: var(--fg2); }
+.phone-consent a { margin-inline: 2px; }
+.sms-row button { margin: 0; height: 36px; padding: 0 12px; border-radius: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sms-challenge { display: grid; gap: 10px; margin-top: 12px; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); }
+.sms-challenge > button { justify-self: end; }
+.sms-status { margin-top: 10px; font-size: 12px; color: var(--ok); }
+.auth-page-enter-active, .auth-page-leave-active { transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1); }
+.auth-page-enter-from, .auth-page-leave-to { opacity: 0; transform: translateY(-4px) scale(0.985); }
+@media (prefers-reduced-motion: reduce) { .auth-page-enter-active, .auth-page-leave-active { transition: none; } }
 </style>

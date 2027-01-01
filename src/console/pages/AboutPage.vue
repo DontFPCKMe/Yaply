@@ -124,42 +124,45 @@ async function resetDir() {
 </template>
 
 <style scoped>
-.about-page { padding: 22px; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.about-page { padding: 24px 22px; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
 .ab-card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 20px 22px; box-shadow: var(--shadow, none);
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px 20px; box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,.04));
 }
-.ab-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.ab-head { display: flex; align-items: center; gap: 13px; margin-bottom: 12px; }
 .ab-logo {
-  width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
-  background: linear-gradient(135deg, var(--acc), #8b5cf6); color: #fff; font-weight: 700; font-size: 20px;
+  width: 48px; height: 48px; border-radius: 11px; box-sizing: border-box;
+  background: var(--card2); border: 1px solid var(--line); padding: 4px; object-fit: contain;
 }
-.ab-title { font-size: 17px; font-weight: 600; }
-.ab-title em { font-style: normal; font-size: 12px; color: var(--fg2); margin-left: 6px; }
+.ab-title { font-size: 16.5px; font-weight: 600; letter-spacing: -.015em; }
+.ab-title em { font-style: normal; font-size: 12px; font-weight: 450; color: var(--fg2); margin-left: 6px; font-variant-numeric: tabular-nums; }
 .ab-sub { font-size: 12px; color: var(--fg2); margin-top: 2px; }
-.ab-desc { font-size: 13px; line-height: 1.8; color: var(--fg); }
+.ab-desc { font-size: 13px; line-height: 1.72; color: var(--fg); }
 .ab-desc.small { font-size: 12.5px; }
-.ab-links { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 8px; }
+.ab-links { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 8px; }
 .ab-link {
-  display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px;
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 450;
   color: var(--fg); background: var(--card2); border: 1px solid var(--line);
-  padding: 7px 12px; border-radius: 9px; text-decoration: none;
+  padding: 6px 11px; border-radius: 8px; text-decoration: none;
+  transition: background-color 140ms cubic-bezier(.16,1,.3,1), border-color 140ms, color 140ms;
 }
-.ab-link:hover { border-color: var(--acc); color: var(--acc); }
-.ab-link.me { color: var(--acc); border-color: color-mix(in srgb, var(--acc) 40%, transparent); }
-.ab-star { font-size: 12.5px; color: var(--fg2); line-height: 1.7; }
-.ab-sec { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
-.ab-dir-row { display: flex; gap: 8px; margin-top: 10px; }
+.ab-link:hover { border-color: var(--acc); background: var(--card); color: var(--acc); text-decoration: none; }
+.ab-link.me { color: var(--acc); border-color: color-mix(in srgb, var(--acc) 36%, var(--line)); background: var(--acc-soft); }
+.ab-star { font-size: 12.5px; color: var(--fg2); line-height: 1.65; }
+.ab-sec { font-size: 13.5px; font-weight: 600; margin-bottom: 8px; }
+.ab-dir-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 .ab-input {
-  flex: 1; background: var(--card2); border: 1px solid var(--line); border-radius: 9px;
-  color: var(--fg); padding: 8px 10px; font-size: 13px; outline: none;
+  flex: 1; min-width: 180px; background: var(--card2); border: 1px solid var(--line); border-radius: 8px;
+  color: var(--fg); padding: 7px 10px; font-size: 13px; outline: none;
+  transition: border-color 140ms, box-shadow 140ms, background-color 140ms;
 }
-.ab-input:focus { border-color: var(--acc); }
+.ab-input:focus { background: var(--card); border-color: var(--acc); box-shadow: 0 0 0 3px var(--acc-soft); }
 .ab-btn {
-  padding: 8px 16px; border-radius: 9px; border: none; background: var(--acc);
-  color: #fff; font-size: 13px; cursor: pointer;
+  padding: 7px 14px; border-radius: 8px; border: none; background: var(--acc);
+  color: var(--on-acc, #fff); font-size: 12.5px; font-weight: 500; cursor: pointer;
 }
 .ab-btn:disabled { opacity: .5; cursor: not-allowed; }
 .ab-btn.ghost { background: var(--card2); color: var(--fg); border: 1px solid var(--line); }
-.ab-hint { font-size: 11.5px; color: var(--fg2); margin-top: 8px; }
+.ab-btn.ghost:hover:not(:disabled) { background: var(--card); border-color: var(--line2); }
+.ab-hint { font-size: 11.5px; color: var(--fg2); margin-top: 8px; line-height: 1.55; }
 </style>

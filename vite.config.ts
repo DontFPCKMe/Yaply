@@ -136,8 +136,11 @@ export default defineConfig({
   base: './',
   // 构建目标 es2020：安卓 WebView（部分设备 Chrome < 90）不支持 es2022 新语法，
   // JS 一抛异常整页黑屏（WebView 里看不到 console）——es2020 是 Capacitor 官方推荐档
+  worker: { format: 'es' },
   build: { outDir: 'dist', target: 'es2020' },
   server: {
+    host: '0.0.0.0',
+    port: 3000,
     proxy: {
       '/api': {
         target: 'https://chat-go.jwzhd.com',

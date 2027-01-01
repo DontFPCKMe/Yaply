@@ -226,60 +226,62 @@ function showProfile(it: any) {
 </template>
 
 <style scoped>
-:deep(.k-header) { padding: 24px 28px; }
-:deep(.k-body) { padding: 4px 28px 28px; }
+:deep(.k-header) { padding: 20px 26px 16px; }
+:deep(.k-body) { padding: 4px 26px 26px; }
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .row input { flex: 1; min-width: 160px; }
-.contact-form, .contact-requests { margin-bottom: 20px; }
-.contacts-toolbar { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 14px; margin: 8px 0 26px; }
-.contact-tabs { display: flex; padding: 5px; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
-.contact-tabs button { display: flex; gap: 7px; align-items: center; white-space: nowrap; background: none; color: var(--fg2); border: 0; border-radius: 10px; padding: 9px 13px; font-size: 13px; transition: background .18s, color .18s; }
-.contact-tabs button.on { color: var(--fg); background: var(--acc-soft); font-weight: 600; }
-.contact-tabs small { color: var(--fg2); font-size: 11px; font-weight: 400; }
-.contacts-search { display: flex; align-items: center; gap: 9px; border: 1px solid var(--line); background: var(--card); color: var(--fg2); padding: 0 12px; border-radius: 12px; max-width: 300px; flex: 1; min-width: 180px; }
-.contacts-search:focus-within { border-color: var(--acc); }
-.contacts-search input { width: 100%; min-width: 0; border: 0; background: transparent; padding: 11px 0; box-shadow: none; font-size: 13px; }
-.contacts-search button { border: 0; padding: 1px 4px; }
-.contact-section-title { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
-.contact-section-title > span { font-size: 15px; font-weight: 600; }
-.contact-section-title small { color: var(--fg2); font-size: 12px; }
-.contact-card { display: flex; align-items: center; gap: 13px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); min-width: 0; transition: background .2s, border-color .2s, transform .2s, box-shadow .2s; }
-.contact-card:hover { background: var(--card2); border-color: color-mix(in srgb, var(--acc) 40%, var(--line)); transform: translateY(-2px); box-shadow: 0 6px 18px rgb(0 0 0 / .06); }
-.contact-avatar { border: 0; padding: 0; background: none; border-radius: 50%; flex-shrink: 0; }
-.contact-avatar img, .contact-card > img { display: block; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--card2); }
+.contact-form, .contact-requests { margin-bottom: 16px; }
+.contacts-toolbar { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 4px 0 20px; }
+.contact-tabs { display: flex; padding: 3px; gap: 2px; background: var(--card2); border: 1px solid var(--line); border-radius: 9px; }
+.contact-tabs button { display: flex; gap: 6px; align-items: center; white-space: nowrap; background: none; color: var(--fg2); border: 0; border-radius: 7px; padding: 6px 12px; font-size: 12.5px; font-weight: 500; transition: background-color 140ms cubic-bezier(.16,1,.3,1), color 140ms, box-shadow 140ms; }
+.contact-tabs button:hover:not(.on) { color: var(--fg); }
+.contact-tabs button.on { color: var(--fg); background: var(--card); font-weight: 550; box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 0 0 .5px rgba(0, 0, 0, .04); }
+.contact-tabs small { color: var(--fg2); font-size: 11px; font-weight: 450; font-variant-numeric: tabular-nums; }
+.contacts-search { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--card2); color: var(--fg2); padding: 0 10px; height: 34px; box-sizing: border-box; border-radius: 8px; max-width: 280px; flex: 1; min-width: 180px; transition: border-color 140ms, box-shadow 140ms, background-color 140ms; }
+.contacts-search:focus-within { background: var(--card); border-color: var(--acc); box-shadow: 0 0 0 3px var(--acc-soft); }
+.contacts-search input { width: 100%; min-width: 0; border: 0; background: transparent; padding: 6px 0; box-shadow: none; font-size: 12.5px; }
+.contacts-search button { border: 0; padding: 1px 4px; background: transparent; }
+.contact-section-title { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.contact-section-title > span { font-size: 14px; font-weight: 600; }
+.contact-section-title small { color: var(--fg2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.contact-card { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); min-width: 0; transition: background-color 140ms cubic-bezier(.16,1,.3,1), border-color 140ms; }
+.contact-card:hover { background: var(--card2); border-color: color-mix(in srgb, var(--acc) 36%, var(--line)); }
+.contact-avatar { border: 0; padding: 0; background: none; border-radius: 10px; flex-shrink: 0; }
+.contact-avatar img, .contact-card > img { display: block; width: 42px; height: 42px; border-radius: 10px; object-fit: cover; background: var(--card2); border: 1px solid var(--line); }
 .contact-info { flex: 1; min-width: 0; }
-.contact-info h3 { margin: 0 0 5px; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.contact-info h3 { margin: 0 0 3px; font-size: 13.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .contact-info h3 svg { margin-left: 5px; color: var(--fg2); vertical-align: middle; }
-.contact-info p { margin: 0; color: var(--fg2); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.contact-label { display: inline-block; color: var(--acc); background: var(--acc-soft); padding: 2px 6px; border-radius: 5px; font-size: 10px; margin-top: 6px; }
+.contact-info p { margin: 0; color: var(--fg2); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.contact-label { display: inline-block; color: var(--acc); background: var(--acc-soft); padding: 1.5px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 550; margin-top: 5px; }
 .contact-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-.contact-message { display: flex; align-items: center; gap: 5px; border-radius: 10px; }
-.profile-action { border: 0; padding: 6px; background: none; color: var(--fg2); }
-.contact-empty { display: grid; justify-items: center; text-align: center; padding: 70px 18px; color: var(--fg2); }
-.contact-empty > svg { color: var(--acc); opacity: .7; margin-bottom: 12px; }
-.contact-empty h3 { color: var(--fg); font-weight: 500; font-size: 16px; margin: 0 0 8px; }
-.contact-empty p { margin: 0; font-size: 13px; }
-.contact-requests { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 0 18px; }
+.contact-message { display: flex; align-items: center; gap: 5px; border-radius: 7px; }
+.profile-action { border: 0; padding: 6px; border-radius: 7px; background: none; color: var(--fg2); }
+.profile-action:hover { background: var(--card); color: var(--fg); }
+.contact-empty { display: grid; justify-items: center; text-align: center; padding: 60px 18px; color: var(--fg2); }
+.contact-empty > svg { color: var(--fg2); opacity: .55; margin-bottom: 10px; }
+.contact-empty h3 { color: var(--fg); font-weight: 550; font-size: 15px; margin: 0 0 6px; }
+.contact-empty p { margin: 0; font-size: 12.5px; }
+.contact-requests { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 0 16px; }
 .requests-state { color: var(--fg2); padding: 12px 0; }
-.req { display: flex; gap: 10px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.req { display: flex; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .req:last-child { border-bottom: 0; }
-.req img { width: 38px; height: 38px; flex: none; border-radius: 50%; object-fit: cover; }
-.rmain { flex: 1; min-width: 130px; display: grid; gap: 3px; }
+.req img { width: 36px; height: 36px; flex: none; border-radius: 9px; object-fit: cover; border: 1px solid var(--line); }
+.rmain { flex: 1; min-width: 130px; display: grid; gap: 2px; }
 .rmain > * { overflow-wrap: anywhere; }
-.req-note { font-size: 13px; white-space: pre-wrap; }
-.disc-category h3 { font-size: 14px; margin: 24px 0 12px; }
-.contact-panel-enter-active, .contact-panel-leave-active, .contact-list-enter-active, .contact-list-leave-active { transition: opacity .16s ease, transform .16s ease; }
-.contact-panel-enter-from, .contact-panel-leave-to, .contact-list-enter-from, .contact-list-leave-to { opacity: 0; transform: translateY(6px); }
+.req-note { font-size: 12.5px; white-space: pre-wrap; }
+.disc-category h3 { font-size: 13.5px; font-weight: 600; margin: 20px 0 10px; }
+.contact-panel-enter-active, .contact-panel-leave-active, .contact-list-enter-active, .contact-list-leave-active { transition: opacity 150ms cubic-bezier(.16,1,.3,1), transform 150ms cubic-bezier(.16,1,.3,1); }
+.contact-panel-enter-from, .contact-panel-leave-to, .contact-list-enter-from, .contact-list-leave-to { opacity: 0; transform: translateY(4px); }
 .spinning { animation: contact-spin 1s linear infinite; }
 @keyframes contact-spin { to { transform: rotate(360deg); } }
-@media(max-width: 700px) {
-  :deep(.k-header) { padding: 18px 16px; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 700px) {
+  :deep(.k-header) { padding: 16px; flex-wrap: wrap; gap: 12px; }
   :deep(.k-body) { padding: 0 16px 20px; }
   .contact-tabs { overflow-x: auto; width: 100%; }
-  .contact-tabs button { flex: 1; justify-content: center; padding: 9px; }
+  .contact-tabs button { flex: 1; justify-content: center; padding: 7px 8px; }
   .contacts-search { max-width: none; }
-  .contact-card { padding: 14px; }
+  .contact-card { padding: 12px 14px; }
   .contact-message span { display: none; }
 }
-@media(prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>

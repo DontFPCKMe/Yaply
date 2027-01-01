@@ -4,7 +4,6 @@ import { inject, computed, ref } from 'vue'
 import KLayout from '../components/KLayout.vue'
 import KCard from '../components/KCard.vue'
 import SchemaForm from '../components/SchemaForm.vue'
-import { shade } from '../../plugins/theme'
 
 const ctx = inject<any>('ctx')
 const theme = ctx.theme
@@ -53,7 +52,7 @@ async function pickUpload(e: any, target: 'wallpaper' | 'sticker') {
         <button v-for="p in theme.presets.filter((x: any) => (x.group || '内置') === g)" :key="p.id"
                 class="preset" :class="{ on: theme.state.preset === p.id }"
                 @click="theme.setPreset(p.id)">
-          <span class="swatch" :style="{ background: `linear-gradient(135deg, ${p.accent}, ${shade(p.accent, -25)})` }"></span>
+          <span class="swatch" :style="{ background: p.accent }"></span>
           <span class="pname">{{ p.name }}</span>
           <span class="pmode">{{ p.mode === 'dark' ? '深色' : '浅色' }}</span>
         </button>
@@ -132,22 +131,24 @@ async function pickUpload(e: any, target: 'wallpaper' | 'sticker') {
 </template>
 
 <style scoped>
-.presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 10px; }
 .preset {
   display: flex; flex-direction: column; gap: 6px; align-items: flex-start;
-  background: var(--card2); color: var(--fg); font-weight: 400;
-  border: 1px solid var(--line); padding: 12px; border-radius: 10px;
+  background: var(--card2); color: var(--fg); font-weight: 450;
+  border: 1px solid var(--line); padding: 10px 11px; border-radius: 9px;
+  transition: background-color 140ms cubic-bezier(.16,1,.3,1), border-color 140ms, box-shadow 140ms;
 }
-.preset.on { border-color: var(--acc); box-shadow: 0 0 0 3px var(--acc-soft); }
-.swatch { width: 100%; height: 34px; border-radius: 7px; }
-.pname { font-weight: 600; font-size: 13.5px; }
+.preset:hover:not(.on) { background: var(--card); border-color: var(--line2); }
+.preset.on { background: var(--card); border-color: var(--acc); box-shadow: 0 0 0 2.5px var(--acc-soft); }
+.swatch { width: 100%; height: 28px; border-radius: 6px; border: 1px solid rgba(0, 0, 0, .08); box-sizing: border-box; }
+.pname { font-weight: 600; font-size: 13px; }
 .pmode { font-size: 11px; color: var(--fg2); }
 .rowline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .rowline .grow, .hex { flex: 1; min-width: 160px; }
-input[type='color'] { width: 46px; height: 34px; padding: 2px; cursor: pointer; }
-input[type='range'] { flex: 1; min-width: 160px; }
+input[type='color'] { width: 44px; height: 34px; padding: 2px; border-radius: 7px; cursor: pointer; }
+input[type='range'] { flex: 1; min-width: 160px; accent-color: var(--acc); }
 .preview { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .bubble-demo {
-  background: var(--bubble); border-radius: var(--radius, 10px); padding: 9px 13px; font-size: 13px;
+  background: var(--bubble); border: 1px solid var(--line); border-radius: var(--radius, 10px); padding: 8px 12px; font-size: 13px;
 }
 </style>

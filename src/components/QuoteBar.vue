@@ -25,15 +25,18 @@ const chat = ctx.chat
 
 <style scoped>
 .quotebar {
-  display: flex; align-items: center; gap: 10px; margin-bottom:6px; max-height:70px;overflow:hidden;box-sizing:border-box;
-  padding: 7px 12px; border-radius: 9px; background: var(--card2); color: var(--fg);
-  border-left: 3px solid var(--acc);
+  display: flex; align-items: center; gap: 9px; margin-bottom: 7px; max-height: 68px; overflow: hidden; box-sizing: border-box;
+  padding: 6px 10px; border-radius: 8px; background: var(--card2); color: var(--fg);
+  border: 1px solid var(--line);
 }
-.qb-ico { color: var(--acc); font-size: 15px; }
-.qb-thumb { width: 36px; height: 36px; object-fit: cover; border-radius: 5px; flex-shrink: 0; }
-.qb-main { flex: 1; min-width: 0; display:flex; flex-direction:column; gap:2px; align-items:stretch; font-size: 12.5px; }
-.qb-main b { color: var(--link, var(--fg)); }
-.qb-text { color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.qb-x { background: transparent; color: var(--fg2); padding: 0 6px; font-size: 16px; line-height: 1; }
-.qb-x:hover { color: var(--err); background: transparent; }
-.reply-enter-active,.reply-leave-active{transition:max-height .18s,opacity .16s,margin .18s,padding .18s}.reply-enter-from,.reply-leave-to{max-height:0;opacity:0;margin-block:0;padding-block:0}.qb-x{display:grid;place-items:center;flex-shrink:0;width:24px;height:24px;border-radius:5px}.qb-main b{font-size:11px}.qb-text{font-size:12px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+.qb-ico { color: var(--acc); font-size: 15px; flex-shrink: 0; }
+.qb-thumb { width: 34px; height: 34px; object-fit: cover; border-radius: 5px; flex-shrink: 0; border: 1px solid var(--line); }
+.qb-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; align-items: stretch; font-size: 12px; }
+.qb-main b { color: var(--link, var(--fg)); font-size: 11px; font-weight: 600; }
+.qb-text { color: var(--fg2); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qb-x { display: grid; place-items: center; flex-shrink: 0; width: 24px; height: 24px; border: 0; border-radius: 6px; background: transparent; color: var(--fg2); padding: 0; line-height: 1; transition: background-color 140ms ease, color 140ms ease; }
+.qb-x:hover { color: var(--fg); background: var(--card); }
+.reply-enter-active, .reply-leave-active { transition: max-height 160ms cubic-bezier(.16, 1, .3, 1), opacity 140ms ease, margin 160ms cubic-bezier(.16, 1, .3, 1), padding 160ms cubic-bezier(.16, 1, .3, 1); }
+.reply-enter-from, .reply-leave-to { max-height: 0; opacity: 0; margin-block: 0; padding-block: 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
